@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark"><head><script data-bard-client-injected="true">
+<html lang="id"><head><script data-bard-client-injected="true">
   document.addEventListener('input', (event) => {
     if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
       const clonedDoc = document.cloneNode(true);
@@ -766,868 +766,1772 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 })();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Eco-Node — AI Dashboard, Prediksi Waktu &amp; Voice Alert (Bahasa Indonesia)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
+  <meta name="referrer" content="no-referrer">
+  <title>Smart Eco-Node — IoT + Predictive AI (id-ID)</title>
   <style>
-    .voice-wave span {
+    :root {
+      --bg-body: #020617;
+      --bg-header: rgba(15, 23, 42, 0.92);
+      --bg-card: #0f172a;
+      --bg-card-inner: #020617;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --cyan: #06b6d4;
+      --cyan-light: #22d3ee;
+      --sky: #0ea5e9;
+      --sky-light: #38bdf8;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --rose: #f43f5e;
+      --rose-light: #fb7185;
+      --indigo: #6366f1;
+      --purple: #a855f7;
+      --radius-lg: 1.25rem;
+      --radius-md: 0.9rem;
+      --radius-sm: 0.65rem;
+      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #0891b2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.5);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: #1e293b;
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--amber);
       display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.live { background: var(--emerald-light); animation: pulse 1.8s infinite; }
+    .dot.demo { background: #818cf8; animation: pulse 1.8s infinite; }
+    .dot.err { background: var(--rose); }
+    .dot.warn { background: var(--amber-light); animation: pulse 1.8s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+
+    .countdown-tag {
+      background: #0f172a;
+      color: var(--emerald-light);
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+    }
+
+    /* Buttons & Inputs */
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.1s;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.55);
+    }
+    .btn-emerald:hover { background: linear-gradient(135deg, #10b981, #14b8a6); }
+
+    .btn-sky {
+      background: #0284c7;
+      box-shadow: 0 6px 16px -6px rgba(14, 165, 233, 0.45);
+    }
+    .btn-sky:hover { background: #0ea5e9; }
+
+    .btn-slate {
+      background: #1e293b;
+      border-color: var(--border-strong);
+      color: #e2e8f0;
+    }
+    .btn-slate:hover { background: #334155; }
+
+    .btn-indigo {
+      background: #4f46e5;
+      box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.5);
+    }
+    .btn-indigo:hover { background: #6366f1; }
+
+    .btn-link {
+      background: transparent;
+      border: none;
+      color: var(--sky-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+    .btn-link:hover { color: #7dd3fc; }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 180px 1fr auto auto;
+      gap: 0.75rem;
+      padding: 0.75rem 0 0.9rem;
+      border-top: 1px solid rgba(30, 41, 59, 0.85);
+      align-items: end;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: #020617;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--emerald);
+    }
+
+    /* Demo Panel */
+    .demo-panel {
+      display: none;
+      margin-bottom: 0.9rem;
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(49, 46, 129, 0.28);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+    }
+    .demo-panel.open { display: block; }
+
+    .demo-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .demo-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-scen {
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .scen-safe { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    .scen-dry { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    .scen-gas { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
+    .scen-crit { background: rgba(220, 38, 38, 0.25); color: #fecaca; border-color: rgba(248, 113, 113, 0.55); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .badge-sky { background: rgba(14, 165, 233, 0.15); color: #38bdf8; border-color: rgba(14, 165, 233, 0.35); }
+    .badge-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+    .badge-rose { background: rgba(244, 63, 94, 0.2); color: #fb7185; border-color: rgba(244, 63, 94, 0.45); }
+    .badge-indigo { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border-color: rgba(99, 102, 241, 0.38); }
+    .badge-cyan { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border-color: rgba(6, 182, 212, 0.35); }
+    .badge-pulse { animation: badgePulse 1.4s infinite; }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); }
+    }
+
+    /* Main Layout */
+    main {
+      padding: 1.25rem 0 2.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Hero AI Panel */
+    .hero-panel {
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      background: linear-gradient(120deg, rgba(6, 78, 59, 0.42), #0f172a 55%, #0f172a);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.25rem;
+      align-items: center;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .hero-panel.state-warn {
+      background: linear-gradient(120deg, rgba(120, 53, 15, 0.48), #0f172a 55%, #0f172a);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+    .hero-panel.state-danger {
+      background: linear-gradient(120deg, rgba(136, 19, 55, 0.58), #0f172a 55%, #0f172a);
+      border-color: rgba(244, 63, 94, 0.6);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .timestamp-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-headline {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-narrative {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .voice-wave {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--sky-light);
+    }
+    .voice-wave.active { display: inline-flex; }
+    .voice-wave span.bar {
       width: 3px;
-      height: 12px;
-      margin: 0 1px;
-      background-color: #38bdf8;
-      border-radius: 9999px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--sky-light);
+      display: inline-block;
       animation: wave 0.85s infinite ease-in-out;
     }
-    .voice-wave span:nth-child(2) { animation-delay: 0.15s; }
-    .voice-wave span:nth-child(3) { animation-delay: 0.3s; }
-    .voice-wave span:nth-child(4) { animation-delay: 0.45s; }
+    .voice-wave span.bar:nth-child(2) { animation-delay: 0.15s; }
+    .voice-wave span.bar:nth-child(3) { animation-delay: 0.3s; }
     @keyframes wave {
       0%, 100% { transform: scaleY(0.35); }
-      50% { transform: scaleY(1.25); }
+      50% { transform: scaleY(1.15); }
     }
-    input[type="range"] {
-      accent-color: #10b981;
+
+    /* Voice Control Box */
+    .voice-box {
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .toggle-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #334155;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    .switch input:checked + .slider {
+      background-color: var(--sky);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .voice-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .voice-diag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+      line-height: 1.45;
+    }
+    .voice-diag-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.15rem;
+    }
+    .voice-error-log {
+      display: none;
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--border-strong);
+      color: var(--amber-light);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      word-break: break-word;
+    }
+    .voice-error-log.show { display: block; }
+
+    /* Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .metric-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-slope {
+      margin-left: auto;
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.45s ease, background-color 0.3s ease;
+    }
+
+    .metric-foot {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      background: #020617;
+      padding: 0.3rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.45rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { color: #fff; }
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #020617;
+    }
+
+    /* Horizon Cards */
+    .horizon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .horizon-card {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .horizon-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .horizon-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .h-stat {
+      background: #0f172a;
+      border: 1px solid rgba(30, 41, 59, 0.7);
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+    }
+
+    .h-stat-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .h-stat-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+
+    /* Chart */
+    .chart-shell {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-line-solid { width: 18px; height: 2.5px; background: var(--emerald-light); display: inline-block; }
+    .legend-line-dash { width: 18px; height: 0; border-top: 2.5px dashed var(--cyan-light); display: inline-block; }
+    .legend-box-danger { width: 11px; height: 11px; border-radius: 3px; background: rgba(244, 63, 94, 0.25); border: 1px solid rgba(244, 63, 94, 0.65); display: inline-block; }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+    }
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.82rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      background: #020617;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+      font-variant-numeric: tabular-nums;
+      color: #e2e8f0;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(30, 41, 59, 0.35); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      max-width: 390px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: flex-start;
+      gap: 0.65rem;
+      cursor: pointer;
+    }
+    .toast.show { display: flex; }
+    .toast-icon { font-size: 1.15rem; line-height: 1.2; }
+    .toast-text { font-size: 0.82rem; color: #f1f5f9; line-height: 1.45; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .horizon-grid { grid-template-columns: 1fr; }
+      .controls-row { grid-template-columns: 1fr; }
+      .voice-btn-grid { grid-template-columns: 1fr; }
+      .canvas-wrap { height: 240px; }
+      .hero-headline { font-size: 1.1rem; }
+      .btn { width: 100%; }
+      .header-actions { width: 100%; }
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.ml-1{margin-left:0.25rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-0\.5{height:0.125rem}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-6{height:1.5rem}.h-72{height:18rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-\[280px\]{min-width:280px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-indigo-500\/20{border-color:rgb(99 102 241 / 0.2)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-rose-500\/50{border-color:rgb(244 63 94 / 0.5)}.border-sky-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-sky-500\/40{border-color:rgb(14 165 233 / 0.4)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-600\/20{background-color:rgb(217 119 6 / 0.2)}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-600\/20{background-color:rgb(5 150 105 / 0.2)}.bg-indigo-500\/15{background-color:rgb(99 102 241 / 0.15)}.bg-indigo-950\/40{background-color:rgb(30 27 75 / 0.4)}.bg-purple-500\/15{background-color:rgb(168 85 247 / 0.15)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-rose-600\/20{background-color:rgb(225 29 72 / 0.2)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-sky-500\/20{background-color:rgb(14 165 233 / 0.2)}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/75{background-color:rgb(2 6 23 / 0.75)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-teal-400{--tw-bg-opacity:1;background-color:rgb(45 212 191 / var(--tw-bg-opacity, 1))}.bg-teal-500\/15{background-color:rgb(20 184 166 / 0.15)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-950\/60{--tw-gradient-from:rgb(2 44 34 / 0.6) var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-950{--tw-gradient-from:#020617 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 6 23 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cyan-600{--tw-gradient-to:#0891b2 var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:Inter, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-600\/20{--tw-shadow-color:rgb(8 145 178 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/20{--tw-shadow-color:rgb(16 185 129 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-600\/20{--tw-shadow-color:rgb(5 150 105 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-sky-600\/20{--tw-shadow-color:rgb(2 132 199 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.selection\:bg-emerald-500\/30 *::selection{background-color:rgb(16 185 129 / 0.3)}.selection\:bg-emerald-500\/30::selection{background-color:rgb(16 185 129 / 0.3)}.after\:absolute::after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]::after{content:var(--tw-content);left:2px}.after\:top-\[2px\]::after{content:var(--tw-content);top:2px}.after\:h-5::after{content:var(--tw-content);height:1.25rem}.after\:w-5::after{content:var(--tw-content);width:1.25rem}.after\:rounded-full::after{content:var(--tw-content);border-radius:9999px}.after\:border::after{content:var(--tw-content);border-width:1px}.after\:border-gray-300::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.after\:bg-white::after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.after\:transition-all::after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.after\:content-\[\'\'\]::after{--tw-content:'';content:var(--tw-content)}.hover\:bg-amber-600\/30:hover{background-color:rgb(217 119 6 / 0.3)}.hover\:bg-cyan-500:hover{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600\/30:hover{background-color:rgb(5 150 105 / 0.3)}.hover\:bg-rose-600\/30:hover{background-color:rgb(225 29 72 / 0.3)}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-500:hover{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-teal-500:hover{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.peer:checked ~ .peer-checked\:bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:after\:translate-x-full::after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked ~ .peer-checked\:after\:border-white::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.peer:focus ~ .peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:h-80{height:20rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}}@media (min-width: 1280px){.xl\:flex-row{flex-direction:row}.xl\:items-center{align-items:center}}</style></head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-emerald-500/30">
+</head>
+<body>
 
-  <!-- Notifikasi Toast Non-Blocking -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl border border-slate-700 bg-slate-900/95 px-4 py-3 shadow-2xl backdrop-blur-md transition-all hidden">
-    <div class="flex items-start gap-3">
-      <span id="toastIcon" class="text-lg">🎙️</span>
-      <div class="text-sm text-slate-200" id="toastMsg">Memutar tes suara Bahasa Indonesia...</div>
-    </div>
+  <!-- Reusable Cloud TTS Audio Element (no crossOrigin so opaque responses work cleanly) -->
+  <audio id="cloudTtsAudio" preload="none" referrerpolicy="no-referrer"></audio>
+
+  <!-- Toast Notification (clickable to dismiss) -->
+  <div id="toastBox" class="toast" role="status" aria-live="polite" onclick="hideToast()">
+    <span id="toastIcon" class="toast-icon">ℹ️</span>
+    <span id="toastMsg" class="toast-text">Siap digunakan.</span>
   </div>
 
-  <!-- Header Utama -->
-  <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Identitas Proyek -->
-        <div class="flex items-center gap-3">
-          <div class="h-11 w-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Smart Eco-Node</h1>
-              <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                IoT + Predictive AI (id-ID)
-              </span>
+            <div class="brand-title-row">
+              <h1 class="brand-title">Smart Eco-Node</h1>
+              <span class="badge badge-emerald">IoT + Predictive AI (id-ID)</span>
             </div>
-            <p class="text-xs text-slate-400">Monitoring Mikroklimat, Peramalan Masa Depan &amp; Peringatan Suara Bahasa Indonesia</p>
+            <p class="brand-sub">Monitoring Mikroklimat, Peramalan Masa Depan &amp; Peringatan Suara Bahasa Indonesia</p>
           </div>
         </div>
 
-        <!-- Status Koneksi & Unduh index.html -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-medium">
-            <span id="connDot" class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="connText">Live: Channel 3573635</span>
-            <span id="countdownBadge" class="ml-1 px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 font-mono text-[11px]">13s</span>
+        <div class="header-actions">
+          <div class="conn-pill">
+            <span id="connDot" class="dot warn"></span>
+            <span id="connText">Channel 3573635</span>
+            <span id="countdownBadge" class="countdown-tag">15s</span>
           </div>
-
-          <button onclick="downloadIndexHTML()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition flex items-center gap-1.5 cursor-pointer">
+          <button type="button" class="btn btn-emerald" onclick="downloadCleanIndexHTML()">
             <span>💾</span>
             <span>Download index.html (Siap Upload GitHub)</span>
           </button>
         </div>
       </div>
 
-      <!-- Bar Konfigurasi ThingSpeak & Mode Demo -->
-      <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
-        <div class="lg:col-span-3">
-          <label class="block text-[11px] font-medium text-slate-400 mb-1">ThingSpeak Channel ID</label>
-          <input id="channelIdInput" type="text" value="3573635" placeholder="3573635" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+      <!-- Controls Row -->
+      <div class="controls-row">
+        <div class="field-group">
+          <label for="channelIdInput">ThingSpeak Channel ID</label>
+          <input id="channelIdInput" class="input" type="text" value="3573635" placeholder="3573635">
         </div>
-        <div class="lg:col-span-4">
-          <label class="block text-[11px] font-medium text-slate-400 mb-1">Read API Key <span class="text-slate-500">(Kosongkan jika Channel Public)</span></label>
-          <input id="readKeyInput" type="text" placeholder="Opsional — isi jika channel Private" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+        <div class="field-group">
+          <label for="readKeyInput">Read API Key (Kosongkan jika Channel Public)</label>
+          <input id="readKeyInput" class="input" type="text" placeholder="Opsional — isi jika channel Private">
         </div>
-        <div class="lg:col-span-5 flex flex-wrap sm:flex-nowrap gap-2">
-          <button id="btnLive" onclick="setMode('live')" class="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-600/20 transition cursor-pointer">
-            📡 Live ThingSpeak (3573635)
-          </button>
-          <button id="btnDemo" onclick="setMode('demo')" class="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
-            🧪 Mode Simulasi Demo
-          </button>
-        </div>
+        <button id="btnLive" type="button" class="btn btn-emerald" onclick="setMode('live')">
+          <span>📡</span>
+          <span>Live ThingSpeak (3573635)</span>
+        </button>
+        <button id="btnDemo" type="button" class="btn btn-slate" onclick="setMode('demo')">
+          <span>🧪</span>
+          <span>Mode Simulasi Demo</span>
+        </button>
       </div>
 
-      <!-- Panel Simulasi Demo Interaktif -->
-      <div id="demoControlPanel" class="hidden mt-3 p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 space-y-3">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Demo Scenario Bar -->
+      <div id="demoControlPanel" class="demo-panel">
+        <div class="demo-header">
           <div>
-            <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Simulasi Presentasi &amp; Uji Prediksi Tren</span>
-            <p class="text-xs text-slate-300 mt-0.5">Pilih skenario otomatis (membentuk riwayat tren) atau geser nilai sensor secara manual:</p>
+            <div style="font-size:0.78rem;font-weight:800;color:#a5b4fc;text-transform:uppercase;letter-spacing:0.04em;">Mode Simulasi Demo Presentasi</div>
+            <div style="font-size:0.76rem;color:#cbd5e1;">Pilih skenario untuk membentuk tren historis, proyeksi AI, dan menguji alarm suara:</div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="triggerSimScenario('normal')" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition cursor-pointer">
-              ✅ Normal Stabil
-            </button>
-            <button onclick="triggerSimScenario('gas')" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-semibold transition cursor-pointer">
-              🔥 Simulasi Gas Bocor (Tren Naik)
-            </button>
-            <button onclick="triggerSimScenario('dry')" class="px-3 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition cursor-pointer">
-              🌵 Simulasi Tanah Mengering
-            </button>
-          </div>
-        </div>
-
-        <!-- Slider Manual -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-indigo-500/20">
-          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-400">Gas MQ-2</span>
-              <span id="sliderGasLabel" class="font-bold text-rose-400">12%</span>
-            </div>
-            <input id="sliderGas" type="range" min="0" max="100" value="12" oninput="applyManualSliders()" class="w-full cursor-pointer">
-          </div>
-          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-400">Kelembapan Tanah</span>
-              <span id="sliderSoilLabel" class="font-bold text-sky-400">64%</span>
-            </div>
-            <input id="sliderSoil" type="range" min="0" max="100" value="64" oninput="applyManualSliders()" class="w-full cursor-pointer">
-          </div>
-          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-400">Suhu Udara</span>
-              <span id="sliderTempLabel" class="font-bold text-amber-400">28.5°C</span>
-            </div>
-            <input id="sliderTemp" type="range" min="15" max="45" step="0.5" value="28.5" oninput="applyManualSliders()" class="w-full cursor-pointer">
-          </div>
-          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-400">Kelembapan Udara</span>
-              <span id="sliderHumLabel" class="font-bold text-teal-400">66%</span>
-            </div>
-            <input id="sliderHum" type="range" min="20" max="100" value="66" oninput="applyManualSliders()" class="w-full cursor-pointer">
+          <div class="demo-buttons">
+            <button type="button" class="btn-scen scen-safe" onclick="applyScenario('normal')">✅ Normal / Aman</button>
+            <button type="button" class="btn-scen scen-dry" onclick="applyScenario('dry')">🏜️ Tanah Kering (&lt;30%)</button>
+            <button type="button" class="btn-scen scen-gas" onclick="applyScenario('gas')">🔥 Gas Bocor (&gt;40%)</button>
+            <button type="button" class="btn-scen scen-crit" onclick="applyScenario('critical')">🚨 Bahaya Kritis</button>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Konten Utama -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="container">
+    <!-- AI Hero Panel -->
+    <section id="aiHero" class="hero-panel">
+      <div>
+        <div class="hero-badges">
+          <span id="aiStatusBadge" class="badge badge-emerald">STATUS AI: AMAN &amp; OPTIMAL</span>
+          <span id="voiceStatusBadge" class="badge badge-sky">Status Suara AI: Memindai id-ID...</span>
+          <span id="lastUpdatedLabel" class="timestamp-text">Pembaruan: --.--</span>
+          <span id="speakingIndicator" class="voice-wave">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            <span style="margin-left:3px;">Berbicara (id-ID)...</span>
+          </span>
+        </div>
+        <h2 id="aiHeadline" class="hero-headline">
+          Menghubungkan ke ThingSpeak Channel 3573635...
+        </h2>
+        <p id="aiNarrative" class="hero-narrative">
+          Ringkasan kondisi sensor, nilai VPD (kilopascal), serta proyeksi Regresi Linear untuk 15 hingga 30 menit ke depan akan muncul otomatis di sini.
+        </p>
+      </div>
 
-    <!-- Banner Status AI & Mesin Suara Ketat Bahasa Indonesia -->
-    <section id="aiBanner" class="rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 p-5 sm:p-6 shadow-xl transition-all">
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="aiStatusPill" class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">STATUS AI: AMAN &amp; OPTIMAL</span>
-            <span id="voiceEngineBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">Status Suara AI: Audio Indonesia (id-ID)</span>
-            <span id="lastUpdatedText" class="text-xs text-slate-400">Pembaruan: 09.44</span>
-            <div id="speakingIndicator" class="items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-medium inline-flex">
-              <div class="voice-wave flex items-center"><span></span><span></span><span></span><span></span></div>
-              <span>Membacakan Bahasa Indonesia...</span>
-            </div>
-          </div>
-
-          <h2 id="aiHeadline" class="text-lg sm:text-xl font-bold text-white">Kondisi mikroklimat stabil dan tidak terdeteksi kebocoran gas.</h2>
-          <p id="aiRecommendation" class="text-sm text-slate-300 leading-relaxed">Kondisi lingkungan terpantau aman dan stabil. Dalam 15 hingga 30 menit kedepan, kelembapan tanah diprediksi stabil di kisaran 100 hingga 100 persen, indeks gas aman pada 3 persen, dan indeks penguapan VPD sebesar 1.04 kilopaskal.</p>
+      <!-- Right Side Voice Control Box -->
+      <div class="voice-box">
+        <div class="toggle-row">
+          <span class="toggle-label">Peringatan Suara Otomatis</span>
+          <label class="switch" title="Aktifkan/Nonaktifkan peringatan suara otomatis">
+            <input id="autoVoiceToggle" type="checkbox" checked="" onchange="unlockAudioContext()">
+            <span class="slider"></span>
+          </label>
         </div>
 
-        <!-- Kontrol Suara Bahasa Indonesia -->
-        <div class="flex flex-col gap-2.5 shrink-0 bg-slate-950/75 p-4 rounded-2xl border border-slate-800 min-w-[280px]">
-          <div class="flex items-center justify-between gap-4">
-            <span class="text-xs font-semibold text-slate-200">Peringatan Suara Otomatis</span>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="autoVoiceToggle" class="sr-only peer" checked="">
-              <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
-            </label>
-          </div>
+        <div class="field-group">
+          <label for="voiceSelect">Pilihan Mesin Suara (Terkunci Indonesia)</label>
+          <select id="voiceSelect" class="select" onchange="onVoiceDropdownChange()">
+            <option value="cloud-1">Audio Cloud Bahasa Indonesia — Server 1 (Cadangan)</option>
+            <option value="cloud-2">Audio Cloud Bahasa Indonesia — Server 2 (Cadangan)</option>
+            <option value="chime-only">Nada Alarm Saja (Web Audio API)</option>
+          </select>
+        </div>
 
-          <div>
-            <label class="block text-[10px] font-medium text-slate-400 mb-1">Pilihan Mesin Suara (Terkunci Indonesia)</label>
-            <select id="voiceSelect" onchange="onVoiceSelectChange()" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-500"><option value="Google Bahasa Indonesia">★ Google Bahasa Indonesia (id-ID)</option><option value="fallback_tts">Audio Cloud Bahasa Indonesia (Cadangan)</option></select>
-          </div>
+        <div class="voice-btn-grid">
+          <button type="button" class="btn btn-slate" onclick="onTestVoiceClick()">🎙️ Tes Suara Indonesia</button>
+          <button type="button" class="btn btn-sky" onclick="onSpeakForecastClick()">🔊 Bacakan Prediksi AI</button>
+        </div>
 
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button onclick="testIndonesianVoice()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">
-              🎙️ Tes Suara Indonesia
-            </button>
-            <button onclick="speakFullForecastAnalysis()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow-lg shadow-sky-600/20 transition cursor-pointer">
-              🔊 Bacakan Prediksi AI
-            </button>
+        <div class="voice-diag">
+          <div class="voice-diag-top">
+            <span id="voiceDiagText">Memeriksa suara lokal id-ID di browser...</span>
+            <button type="button" class="btn-link" onclick="retryVoiceDetection()">Coba Ulang Deteksi Suara</button>
           </div>
+          <div id="voiceErrorLog" class="voice-error-log"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6 Kartu Sensor Real-Time -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <!-- Card 1: AI Risk Score -->
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">AI Risk Score (Field 6)</span>
-          <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Edge AI</span>
+    <!-- 6 Metric Cards -->
+    <section class="metrics-grid">
+      <!-- 1. AI Risk Score -->
+      <article class="metric-card">
+        <div class="metric-head">
+          <span class="metric-label">AI Risk Score (Field 6)</span>
+          <span class="badge badge-indigo">Edge AI</span>
         </div>
-        <div class="mt-3 flex items-baseline gap-2">
-          <span id="valRisk" class="text-3xl font-extrabold text-white">16</span>
-          <span class="text-sm text-slate-400">/ 100</span>
+        <div class="metric-val-row">
+          <span id="valRisk" class="metric-value">--</span>
+          <span class="metric-unit">/ 100</span>
+          <span id="slopeRisk" class="metric-slope">Laju: 0.0/mnt</span>
         </div>
-        <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-          <div id="barRisk" class="h-2 rounded-full transition-all duration-500 bg-emerald-500" style="width: 16%;"></div>
-        </div>
-        <p class="mt-2 text-xs text-slate-400">Batas bahaya otomatis: &gt; 65</p>
-      </div>
+        <div class="progress-track"><div id="barRisk" class="progress-fill" style="background: var(--emerald);"></div></div>
+        <p class="metric-foot">Batas bahaya otomatis: &gt; 65</p>
+      </article>
 
-      <!-- Card 2: Indeks Gas MQ-2 -->
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Indeks Gas MQ-2 (Field 5)</span>
-          <span id="badgeGas" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300">Aman</span>
+      <!-- 2. Gas MQ-2 -->
+      <article class="metric-card">
+        <div class="metric-head">
+          <span class="metric-label">Indeks Gas MQ-2 (Field 5)</span>
+          <span id="badgeGas" class="badge badge-emerald">Aman</span>
         </div>
-        <div class="mt-3 flex items-baseline gap-2">
-          <span id="valGas" class="text-3xl font-extrabold text-white">7</span>
-          <span class="text-sm text-slate-400">%</span>
-          <span id="rateGasText" class="ml-auto text-xs font-mono text-slate-400">Laju: -0.1%/mnt</span>
+        <div class="metric-val-row">
+          <span id="valGas" class="metric-value">--</span>
+          <span class="metric-unit">%</span>
+          <span id="slopeGas" class="metric-slope">Laju: 0.0%/mnt</span>
         </div>
-        <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-          <div id="barGas" class="h-2 rounded-full transition-all duration-500 bg-emerald-500" style="width: 7%;"></div>
-        </div>
-        <p class="mt-2 text-xs text-slate-400">Ambang alarm kebocoran: &gt; 40%</p>
-      </div>
+        <div class="progress-track"><div id="barGas" class="progress-fill" style="background: var(--emerald);"></div></div>
+        <p class="metric-foot">Ambang alarm kebocoran: &gt; 40%</p>
+      </article>
 
-      <!-- Card 3: Kelembapan Tanah -->
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kelembapan Tanah (Field 1)</span>
-          <span id="badgeSoil" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300">Cukup</span>
+      <!-- 3. Kelembapan Tanah -->
+      <article class="metric-card">
+        <div class="metric-head">
+          <span class="metric-label">Kelembapan Tanah (Field 1)</span>
+          <span id="badgeSoil" class="badge badge-emerald">Cukup</span>
         </div>
-        <div class="mt-3 flex items-baseline gap-2">
-          <span id="valSoil" class="text-3xl font-extrabold text-white">100</span>
-          <span class="text-sm text-slate-400">%</span>
-          <span id="soilEtaBadge" class="ml-auto text-xs font-semibold text-emerald-400">Aman stabil</span>
+        <div class="metric-val-row">
+          <span id="valSoil" class="metric-value">--</span>
+          <span class="metric-unit">%</span>
+          <span id="slopeSoil" class="metric-slope">Laju: 0.0%/mnt</span>
         </div>
-        <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-          <div id="barSoil" class="bg-sky-500 h-2 rounded-full transition-all duration-500" style="width: 100%;"></div>
-        </div>
-        <p class="mt-2 text-xs text-slate-400">Ambang irigasi otomatis: &lt; 30%</p>
-      </div>
+        <div class="progress-track"><div id="barSoil" class="progress-fill" style="background: var(--sky);"></div></div>
+        <p class="metric-foot">Ambang tanah kering: &lt; 30%</p>
+      </article>
 
-      <!-- Card 4: Suhu Udara -->
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Suhu Udara DHT22 (Field 3)</span>
-          <span class="text-base">🌡️</span>
+      <!-- 4. Suhu Udara -->
+      <article class="metric-card">
+        <div class="metric-head">
+          <span class="metric-label">Suhu Udara (Field 3)</span>
+          <span id="badgeTemp" class="badge badge-emerald">Ideal</span>
         </div>
-        <div class="mt-3 flex items-baseline gap-2">
-          <span id="valTemp" class="text-3xl font-extrabold text-white">26.4</span>
-          <span class="text-sm text-slate-400">°C</span>
+        <div class="metric-val-row">
+          <span id="valTemp" class="metric-value">--</span>
+          <span class="metric-unit">°C</span>
+          <span id="slopeTemp" class="metric-slope">Laju: 0.0°C/mnt</span>
         </div>
-        <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-          <div id="barTemp" class="bg-amber-400 h-2 rounded-full transition-all duration-500" style="width: 52.8%;"></div>
-        </div>
-        <p class="mt-2 text-xs text-slate-400">Rentang optimal tanaman: 22°C – 32°C</p>
-      </div>
+        <div class="progress-track"><div id="barTemp" class="progress-fill" style="background: var(--amber);"></div></div>
+        <p class="metric-foot">Rentang optimal mikroklimat: 22°C – 32°C</p>
+      </article>
 
-      <!-- Card 5: Kelembapan Udara & VPD -->
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kelembapan Udara &amp; VPD (Field 4)</span>
-          <span id="vpdBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-teal-500/15 text-teal-300">VPD 0.94 kPa</span>
+      <!-- 5. Kelembapan Udara -->
+      <article class="metric-card">
+        <div class="metric-head">
+          <span class="metric-label">Kelembapan Udara (Field 4)</span>
+          <span id="badgeHum" class="badge badge-cyan">Normal</span>
         </div>
-        <div class="mt-3 flex items-baseline gap-2">
-          <span id="valHum" class="text-3xl font-extrabold text-white">73</span>
-          <span class="text-sm text-slate-400">% RH</span>
+        <div class="metric-val-row">
+          <span id="valHum" class="metric-value">--</span>
+          <span class="metric-unit">% RH</span>
+          <span id="slopeHum" class="metric-slope">Laju: 0.0%/mnt</span>
         </div>
-        <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-          <div id="barHum" class="bg-teal-400 h-2 rounded-full transition-all duration-500" style="width: 72.7%;"></div>
-        </div>
-        <p class="mt-2 text-xs text-slate-400">Ideal VPD tanaman: 0.40 – 1.20 kPa</p>
-      </div>
+        <div class="progress-track"><div id="barHum" class="progress-fill" style="background: #14b8a6;"></div></div>
+        <p class="metric-foot">Rentang kelembapan udara ideal: 50% – 80%</p>
+      </article>
 
-      <!-- Card 6: Status Aktuator -->
-      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-lg">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Status Aktuator D5 (Field 2)</span>
-          <span class="text-base">🔔</span>
+      <!-- 6. VPD & Aktuator -->
+      <article class="metric-card">
+        <div class="metric-head">
+          <span class="metric-label">VPD &amp; Aktuator (Field 2)</span>
+          <span id="badgeActuator" class="badge badge-emerald">OFF</span>
         </div>
-        <div class="mt-3 flex items-center gap-3">
-          <span id="valActuator" class="text-2xl font-extrabold text-emerald-400">STANDBY (OFF)</span>
+        <div class="metric-val-row">
+          <span id="valVpd" class="metric-value">--</span>
+          <span class="metric-unit">kPa</span>
         </div>
-        <div class="mt-3 flex items-center gap-2">
-          <span id="actuatorLed" class="h-3 w-3 rounded-full bg-emerald-500"></span>
-          <span id="subActuator" class="text-xs text-slate-400">Buzzer / Pompa pin D5 dalam kondisi diam</span>
-        </div>
-      </div>
+        <div class="progress-track"><div id="barVpd" class="progress-fill" style="background: var(--purple);"></div></div>
+        <p id="actuatorFoot" class="metric-foot">Buzzer / Pompa pin D5 dalam kondisi standby</p>
+      </article>
     </section>
 
-    <!-- SEKSI UTAMA: PREDIKSI PEMBACAAN WAKTU KEDEPAN (+5, +15, +30 MENIT) -->
-    <section class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 shadow-2xl space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <!-- Future Prediction Section -->
+    <section class="section-card">
+      <div class="section-head">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h3 class="text-lg sm:text-xl font-extrabold text-white">🔮 Prediksi Pembacaan Waktu Kedepan (+5, +15, +30 Menit)</h3>
-            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-              Linear Regression Time-Series
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            Peramalan tren otomatis berbasis metode kuadrat terkecil (<em>Least Squares</em>) dari 20 pembacaan terakhir untuk mendeteksi bahaya lebih awal.
+          <h2 class="section-title">
+            <span>🔮 Prediksi Pembacaan Waktu Kedepan — Regresi Linear</span>
+            <span class="badge badge-cyan">Least Squares AI</span>
+          </h2>
+          <p class="section-desc">
+            Proyeksi otomatis +5 menit, +15 menit, dan +30 menit ke depan berdasarkan laju perubahan data historis terbaru.
           </p>
         </div>
 
-        <!-- Tab Pemilih Metrik Grafik -->
-        <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-          <button onclick="switchChartMetric('risk')" id="tab-risk" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition cursor-pointer">
-            AI Risk Score
-          </button>
-          <button onclick="switchChartMetric('gas')" id="tab-gas" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
-            Indeks Gas MQ-2
-          </button>
-          <button onclick="switchChartMetric('soil')" id="tab-soil" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
-            Kelembapan Tanah
-          </button>
-          <button onclick="switchChartMetric('temp')" id="tab-temp" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
-            Suhu Udara (°C)
-          </button>
+        <div class="tab-bar" role="tablist">
+          <button id="tab-risk" type="button" class="tab-btn active" onclick="selectMetricTab('risk')">AI Risk Score</button>
+          <button id="tab-gas" type="button" class="tab-btn" onclick="selectMetricTab('gas')">Gas MQ-2</button>
+          <button id="tab-soil" type="button" class="tab-btn" onclick="selectMetricTab('soil')">Kelembapan Tanah</button>
+          <button id="tab-temp" type="button" class="tab-btn" onclick="selectMetricTab('temp')">Suhu Udara</button>
         </div>
       </div>
 
-      <!-- 3 Kartu Ringkasan Proyeksi (+5 Menit, +15 Menit, +30 Menit) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- +5 Menit -->
-        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 text-xs font-bold">+5 Menit Kedepan</span>
-            <span id="f5Status" class="text-xs font-extrabold text-emerald-400">AMAN</span>
+      <!-- Horizon Cards -->
+      <div class="horizon-grid">
+        <div class="horizon-card">
+          <div class="horizon-head">
+            <span class="badge badge-cyan">+5 Menit</span>
+            <span id="tag5" class="badge badge-emerald">AMAN</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">AI Risk Score</span>
-              <span id="f5Risk" class="text-base font-extrabold text-white">15 / 100</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Indeks Gas MQ-2</span>
-              <span id="f5Gas" class="text-base font-extrabold text-rose-400">6.3 %</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Kelembapan Tanah</span>
-              <span id="f5Soil" class="text-base font-extrabold text-sky-400">100.0 %</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Suhu / RH / VPD</span>
-              <span id="f5Env" class="text-xs font-bold text-amber-300">26.2°C | 71% | 0.98kPa</span>
-            </div>
+          <div class="horizon-stats">
+            <div class="h-stat"><span class="h-stat-label">AI Risk Score</span><span id="h5Risk" class="h-stat-val">--</span></div>
+            <div class="h-stat"><span class="h-stat-label">Gas MQ-2</span><span id="h5Gas" class="h-stat-val">--%</span></div>
+            <div class="h-stat"><span class="h-stat-label">Kelembapan Tanah</span><span id="h5Soil" class="h-stat-val">--%</span></div>
+            <div class="h-stat"><span class="h-stat-label">Suhu Udara</span><span id="h5Temp" class="h-stat-val">--°C</span></div>
           </div>
         </div>
 
-        <!-- +15 Menit -->
-        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-bold">+15 Menit Kedepan</span>
-            <span id="f15Status" class="text-xs font-extrabold text-emerald-400">AMAN</span>
+        <div class="horizon-card">
+          <div class="horizon-head">
+            <span class="badge badge-indigo">+15 Menit</span>
+            <span id="tag15" class="badge badge-emerald">AMAN</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">AI Risk Score</span>
-              <span id="f15Risk" class="text-base font-extrabold text-white">14 / 100</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Indeks Gas MQ-2</span>
-              <span id="f15Gas" class="text-base font-extrabold text-rose-400">5.0 %</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Kelembapan Tanah</span>
-              <span id="f15Soil" class="text-base font-extrabold text-sky-400">100.0 %</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Suhu / RH / VPD</span>
-              <span id="f15Env" class="text-xs font-bold text-amber-300">25.8°C | 69% | 1.04kPa</span>
-            </div>
+          <div class="horizon-stats">
+            <div class="h-stat"><span class="h-stat-label">AI Risk Score</span><span id="h15Risk" class="h-stat-val">--</span></div>
+            <div class="h-stat"><span class="h-stat-label">Gas MQ-2</span><span id="h15Gas" class="h-stat-val">--%</span></div>
+            <div class="h-stat"><span class="h-stat-label">Kelembapan Tanah</span><span id="h15Soil" class="h-stat-val">--%</span></div>
+            <div class="h-stat"><span class="h-stat-label">Suhu Udara</span><span id="h15Temp" class="h-stat-val">--°C</span></div>
           </div>
         </div>
 
-        <!-- +30 Menit -->
-        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 text-xs font-bold">+30 Menit Kedepan</span>
-            <span id="f30Status" class="text-xs font-extrabold text-emerald-400">AMAN</span>
+        <div class="horizon-card">
+          <div class="horizon-head">
+            <span class="badge badge-sky">+30 Menit</span>
+            <span id="tag30" class="badge badge-emerald">AMAN</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">AI Risk Score</span>
-              <span id="f30Risk" class="text-base font-extrabold text-white">13 / 100</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Indeks Gas MQ-2</span>
-              <span id="f30Gas" class="text-base font-extrabold text-rose-400">3.0 %</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Kelembapan Tanah</span>
-              <span id="f30Soil" class="text-base font-extrabold text-sky-400">100.0 %</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900">
-              <span class="text-slate-400 block">Suhu / RH / VPD</span>
-              <span id="f30Env" class="text-xs font-bold text-amber-300">25.1°C | 64% | 1.14kPa</span>
-            </div>
+          <div class="horizon-stats">
+            <div class="h-stat"><span class="h-stat-label">AI Risk Score</span><span id="h30Risk" class="h-stat-val">--</span></div>
+            <div class="h-stat"><span class="h-stat-label">Gas MQ-2</span><span id="h30Gas" class="h-stat-val">--%</span></div>
+            <div class="h-stat"><span class="h-stat-label">Kelembapan Tanah</span><span id="h30Soil" class="h-stat-val">--%</span></div>
+            <div class="h-stat"><span class="h-stat-label">Suhu Udara</span><span id="h30Temp" class="h-stat-val">--°C</span></div>
           </div>
         </div>
       </div>
 
-      <!-- Grafik HTML5 Canvas: Data Historis (Garis Utuh) + Prediksi Masa Depan (Garis Putus-Putus) -->
-      <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
-          <div class="flex items-center gap-4 flex-wrap">
-            <span class="flex items-center gap-1.5 text-slate-300">
-              <span class="w-5 h-0.5 bg-emerald-400 inline-block"></span> Data Historis Aktual
-            </span>
-            <span class="flex items-center gap-1.5 text-cyan-300">
-              <span class="w-5 h-0.5 border-t-2 border-dashed border-cyan-400 inline-block"></span> Proyeksi AI (+5, +15, +30 Menit)
-            </span>
-            <span class="flex items-center gap-1.5 text-rose-400">
-              <span class="w-3 h-3 rounded-sm bg-rose-500/20 border border-rose-500/50 inline-block"></span> Zona Ambang Bahaya
-            </span>
+      <!-- Pure HTML5 Canvas Forecast Chart -->
+      <div class="chart-shell">
+        <div class="chart-legend">
+          <div class="legend-items">
+            <span class="legend-item"><span class="legend-line-solid"></span> Data Historis</span>
+            <span class="legend-item"><span class="legend-line-dash"></span> Proyeksi AI (+5 / +15 / +30 mnt)</span>
+            <span class="legend-item"><span class="legend-box-danger"></span> Garis Ambang Batas</span>
           </div>
-          <span id="chartMetricTitle" class="font-bold text-slate-200">Grafik: AI Risk Score (0–100)</span>
+          <strong id="chartTitleText" style="color:#f8fafc;">AI Risk Score (0–100)</strong>
         </div>
-        <div class="relative w-full h-72 sm:h-80">
-          <canvas id="forecastCanvas" class="w-full h-full block" width="843" height="480"></canvas>
+        <div class="canvas-wrap">
+          <canvas id="forecastCanvas"></canvas>
         </div>
-      </div>
-
-      <!-- Kotak Narasi Rekomendasi & Analisis Prediksi AI -->
-      <div class="rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-cyan-500/30 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">📋 Rekomendasi &amp; Analisis Prediksi AI</span>
-            <span id="etaSummaryPill" class="px-2 py-0.5 rounded-md bg-slate-800 text-xs font-semibold text-slate-300">Proyeksi 30 Menit: Stabil</span>
-          </div>
-          <p id="narrativeBoxText" class="text-sm text-slate-200 leading-relaxed">Kondisi lingkungan terpantau aman dan stabil. Dalam 15 hingga 30 menit kedepan, kelembapan tanah diprediksi stabil di kisaran 100 hingga 100 persen, indeks gas aman pada 3 persen, dan indeks penguapan VPD sebesar 1.04 kilopaskal.</p>
-        </div>
-        <button onclick="speakFullForecastAnalysis()" class="shrink-0 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-cyan-600/20 transition cursor-pointer">
-          🔊 Bacakan Analisis Ini
-        </button>
       </div>
     </section>
 
+    <!-- Feed History Table -->
+    <section class="section-card">
+      <div class="section-head" style="padding-bottom:0.65rem;">
+        <div>
+          <h2 class="section-title">📋 Riwayat Pembacaan Terbaru</h2>
+          <p class="section-desc">Menampilkan maksimal 8 pembacaan terakhir yang diterima sistem.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Tanah (%)</th>
+              <th>Aktuator</th>
+              <th>Suhu (°C)</th>
+              <th>RH (%)</th>
+              <th>Gas (%)</th>
+              <th>AI Risk</th>
+            </tr>
+          </thead>
+          <tbody id="feedTableBody">
+            <tr>
+              <td colspan="7" style="text-align:center;color:#94a3b8;padding:1.25rem;">Menunggu data pembacaan sensor...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
-    // =========================================================================
-    // 1. MESIN SUARA KETAT BAHASA INDONESIA (ANTI-ENGLISH VOICE ENGINE)
-    // =========================================================================
-    class IndonesianVoiceManager {
-      constructor() {
-        this.indonesianVoices = [];
-        this.selectedVoiceURI = 'auto';
-        this.useFallbackAudio = false;
-        this.fallbackAudioEl = null;
-        this.pollCount = 0;
-        this.init();
-      }
+    // Capture CLEAN pre-mutation HTML snapshot immediately for "Download index.html"
+    const CLEAN_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
-      init() {
-        if ('speechSynthesis' in window) {
-          this.scanVoices();
-          window.speechSynthesis.onvoiceschanged = () => this.scanVoices();
+    // Keep global reference array so Chromium never garbage-collects active SpeechSynthesisUtterance
+    window.__ttsUtterances = [];
 
-          // Polling tiap 250ms selama 4 detik karena Chrome/Edge memuat daftar suara secara asinkron
-          const pollTimer = setInterval(() => {
-            this.scanVoices();
-            this.pollCount++;
-            if (this.pollCount >= 16) {
-              clearInterval(pollTimer);
-            }
-          }, 250);
-        } else {
-          this.useFallbackAudio = true;
-          this.updateVoiceUI();
+    // ================= 1. TOAST HELPER =================
+    let toastTimer = null;
+    function showToast(msg, icon = 'ℹ️', duration = 6000) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, duration);
+    }
+    function hideToast() {
+      document.getElementById('toastBox').classList.remove('show');
+    }
+
+    // ================= 2. WEB AUDIO API CHIME & EMERGENCY ALARM =================
+    let sharedAudioCtx = null;
+
+    function unlockAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
         }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume().catch(() => {});
+        }
+        return sharedAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playChime(type = 'safe') {
+      const ctx = unlockAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const playTone = (freq, startOffset, duration, waveType = 'sine', gainPeak = 0.14) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, now + startOffset);
+        gain.gain.setValueAtTime(0.0001, now + startOffset);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + startOffset);
+        osc.stop(now + startOffset + duration + 0.02);
+      };
+
+      if (type === 'danger') {
+        // Urgent double-beep alarm for Gas > 40% or AI Risk > 65
+        playTone(880, 0.0, 0.18, 'square', 0.11);
+        playTone(880, 0.24, 0.18, 'square', 0.11);
+        playTone(1046.5, 0.50, 0.28, 'sawtooth', 0.10);
+      } else if (type === 'warn') {
+        playTone(587.33, 0.0, 0.16, 'triangle', 0.12);
+        playTone(440.0, 0.20, 0.22, 'triangle', 0.10);
+      } else {
+        // Pleasant soft confirmation chime
+        playTone(523.25, 0.0, 0.18, 'sine', 0.11);
+        playTone(659.25, 0.13, 0.22, 'sine', 0.11);
+        playTone(783.99, 0.27, 0.30, 'sine', 0.10);
+      }
+    }
+
+    // ================= 3. INDONESIAN-ONLY MULTI-LAYER VOICE ENGINE =================
+    const voiceState = {
+      nativeVoices: [],
+      userManuallySelected: false,
+      selectedValue: 'cloud-1',
+      pollTimers: [],
+      activeChunkIndex: 0,
+      isSpeaking: false,
+      watchdogTimer: null,
+      cloudAudioListenerAttached: false
+    };
+
+    function isIndonesianVoice(v) {
+      const lang = (v.lang || '').toLowerCase().replace('_', '-');
+      const name = (v.name || '').toLowerCase();
+      return (
+        lang === 'id' ||
+        lang.startsWith('id-') ||
+        lang === 'in' ||
+        lang.startsWith('in-') ||
+        name.includes('indonesia') ||
+        name.includes('bahasa') ||
+        name.includes('gadis') ||
+        name.includes('ardi') ||
+        name.includes('damayanti')
+      );
+    }
+
+    function getVoicePriority(v) {
+      const name = (v.name || '').toLowerCase();
+      if (name.includes('microsoft gadis') || name.includes('microsoft ardi')) return 100;
+      if (name.includes('google bahasa indonesia')) return 90;
+      if (name.includes('damayanti')) return 80;
+      return 50;
+    }
+
+    function scanNativeIndonesianVoices() {
+      if (!('speechSynthesis' in window)) {
+        voiceState.nativeVoices = [];
+        populateVoiceDropdown();
+        return;
       }
 
-      isIndonesianVoice(v) {
-        const lang = (v.lang || '').toLowerCase().replace('_', '-');
-        const name = (v.name || '').toLowerCase();
-        return (
-          lang === 'id' ||
-          lang.startsWith('id-') ||
-          /indonesia|gadis|ardi|bahasa/i.test(name)
-        );
+      const all = window.speechSynthesis.getVoices() || [];
+      const found = all
+        .filter(isIndonesianVoice)
+        .sort((a, b) => getVoicePriority(b) - getVoicePriority(a));
+
+      voiceState.nativeVoices = found;
+      populateVoiceDropdown();
+    }
+
+    function populateVoiceDropdown() {
+      const select = document.getElementById('voiceSelect');
+      const diag = document.getElementById('voiceDiagText');
+      const badge = document.getElementById('voiceStatusBadge');
+      const prev = voiceState.selectedValue;
+
+      select.innerHTML = '';
+
+      voiceState.nativeVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = `native:${idx}`;
+        opt.textContent = `${idx === 0 ? '★ ' : ''}${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+
+      const cloud1 = document.createElement('option');
+      cloud1.value = 'cloud-1';
+      cloud1.textContent = 'Audio Cloud Bahasa Indonesia — Server 1 (Cadangan)';
+      select.appendChild(cloud1);
+
+      const cloud2 = document.createElement('option');
+      cloud2.value = 'cloud-2';
+      cloud2.textContent = 'Audio Cloud Bahasa Indonesia — Server 2 (Cadangan)';
+      select.appendChild(cloud2);
+
+      const chimeOpt = document.createElement('option');
+      chimeOpt.value = 'chime-only';
+      chimeOpt.textContent = 'Nada Alarm Saja (Web Audio API)';
+      select.appendChild(chimeOpt);
+
+      // Keep user's manual selection if still valid, otherwise auto-pick best native Indonesian voice
+      if (voiceState.userManuallySelected && Array.from(select.options).some(o => o.value === prev)) {
+        select.value = prev;
+        voiceState.selectedValue = prev;
+      } else if (voiceState.nativeVoices.length > 0) {
+        select.value = 'native:0';
+        voiceState.selectedValue = 'native:0';
+      } else {
+        select.value = 'cloud-1';
+        voiceState.selectedValue = 'cloud-1';
       }
 
-      getPriorityScore(v) {
-        const name = (v.name || '').toLowerCase();
-        if (name.includes('google bahasa indonesia')) return 100;
-        if (name.includes('microsoft gadis')) return 90;
-        if (name.includes('microsoft ardi')) return 85;
-        if (name.includes('indonesia')) return 70;
-        return 50;
+      if (voiceState.nativeVoices.length > 0) {
+        const bestName = voiceState.nativeVoices[0].name;
+        diag.textContent = `Suara lokal id-ID terdeteksi: ${voiceState.nativeVoices.length} (${bestName})`;
+        badge.textContent = voiceState.selectedValue.startsWith('native:')
+          ? `Status Suara AI: ${voiceState.nativeVoices[parseInt(voiceState.selectedValue.split(':')[1], 10)]?.name || bestName}`
+          : voiceState.selectedValue === 'chime-only'
+          ? 'Status Suara AI: Nada Alarm (Web Audio)'
+          : 'Status Suara AI: Cloud TTS (id-ID)';
+      } else {
+        diag.textContent = 'Suara lokal id-ID belum ditemukan di browser ini — coba buka di Microsoft Edge (suara Gadis/Ardi otomatis aktif) atau aktifkan layanan suara Bahasa Indonesia di perangkat.';
+        badge.textContent = voiceState.selectedValue === 'chime-only'
+          ? 'Status Suara AI: Nada Alarm (Web Audio)'
+          : 'Status Suara AI: Cloud TTS (id-ID)';
+      }
+    }
+
+    function scheduleVoicePolling() {
+      voiceState.pollTimers.forEach(t => clearTimeout(t));
+      voiceState.pollTimers = [];
+      scanNativeIndonesianVoices();
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => scanNativeIndonesianVoices();
       }
 
-      scanVoices() {
-        if (!('speechSynthesis' in window)) return;
-        const allVoices = window.speechSynthesis.getVoices() || [];
-        const filtered = allVoices
-          .filter(v => this.isIndonesianVoice(v))
-          .sort((a, b) => this.getPriorityScore(b) - this.getPriorityScore(a));
+      [150, 500, 1000, 2000, 3500].forEach(delay => {
+        const t = setTimeout(scanNativeIndonesianVoices, delay);
+        voiceState.pollTimers.push(t);
+      });
+    }
 
-        this.indonesianVoices = filtered;
-        this.useFallbackAudio = filtered.length === 0;
-        this.updateVoiceUI();
+    function retryVoiceDetection() {
+      voiceState.userManuallySelected = false;
+      setVoiceErrorLog('');
+      scheduleVoicePolling();
+      showToast('Memindai ulang suara lokal Bahasa Indonesia di browser...', '🔍', 3500);
+    }
+
+    function onVoiceDropdownChange() {
+      voiceState.userManuallySelected = true;
+      voiceState.selectedValue = document.getElementById('voiceSelect').value;
+      setVoiceErrorLog('');
+      populateVoiceDropdown();
+    }
+
+    function setSpeakingUI(active) {
+      voiceState.isSpeaking = active;
+      const wave = document.getElementById('speakingIndicator');
+      if (active) wave.classList.add('active');
+      else wave.classList.remove('active');
+    }
+
+    function setVoiceErrorLog(msg) {
+      const el = document.getElementById('voiceErrorLog');
+      if (!msg) {
+        el.textContent = '';
+        el.classList.remove('show');
+      } else {
+        el.textContent = msg;
+        el.classList.add('show');
       }
+    }
 
-      updateVoiceUI() {
-        const select = document.getElementById('voiceSelect');
-        const badge = document.getElementById('voiceEngineBadge');
-        if (!select || !badge) return;
+    function splitIntoChunks(text, maxLen) {
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const sentences = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+      const chunks = [];
+      let current = '';
 
-        const prevValue = select.value;
-        select.innerHTML = '';
-
-        if (this.indonesianVoices.length > 0) {
-          this.indonesianVoices.forEach((v, idx) => {
-            const opt = document.createElement('option');
-            opt.value = v.voiceURI;
-            opt.textContent = `${idx === 0 ? '★ ' : ''}${v.name} (${v.lang})`;
-            select.appendChild(opt);
-          });
-
-          const fallbackOpt = document.createElement('option');
-          fallbackOpt.value = 'fallback_tts';
-          fallbackOpt.textContent = 'Audio Cloud Bahasa Indonesia (Cadangan)';
-          select.appendChild(fallbackOpt);
-
-          if (prevValue && Array.from(select.options).some(o => o.value === prevValue)) {
-            select.value = prevValue;
+      for (const s of sentences) {
+        const piece = s.trim();
+        if (!piece) continue;
+        if ((current + ' ' + piece).trim().length <= maxLen) {
+          current = (current + ' ' + piece).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (piece.length <= maxLen) {
+            current = piece;
           } else {
-            select.value = this.indonesianVoices[0].voiceURI;
-            this.selectedVoiceURI = select.value;
+            const words = piece.split(' ');
+            let sub = '';
+            for (const w of words) {
+              if ((sub + ' ' + w).trim().length <= maxLen) {
+                sub = (sub + ' ' + w).trim();
+              } else {
+                if (sub) chunks.push(sub);
+                sub = w;
+              }
+            }
+            current = sub;
           }
-
-          const activeVoice = this.getChosenVoice();
-          badge.textContent = activeVoice
-            ? `Status Suara AI: Bahasa Indonesia (${activeVoice.name})`
-            : 'Status Suara AI: Audio Indonesia (id-ID)';
-        } else {
-          const opt = document.createElement('option');
-          opt.value = 'fallback_tts';
-          opt.textContent = 'Fallback Audio Indonesia (id-ID Aktif)';
-          select.appendChild(opt);
-          this.selectedVoiceURI = 'fallback_tts';
-          badge.textContent = 'Status Suara AI: Bahasa Indonesia (Audio id-ID)';
         }
       }
+      if (current) chunks.push(current);
+      return chunks;
+    }
 
-      getChosenVoice() {
-        if (this.selectedVoiceURI === 'fallback_tts') return null;
-        return (
-          this.indonesianVoices.find(v => v.voiceURI === this.selectedVoiceURI) ||
-          this.indonesianVoices[0] ||
-          null
-        );
+    function stopAllSpeech() {
+      if (voiceState.watchdogTimer) {
+        clearTimeout(voiceState.watchdogTimer);
+        voiceState.watchdogTimer = null;
       }
-
-      setSpeakingVisual(isSpeaking) {
-        const indicator = document.getElementById('speakingIndicator');
-        if (!indicator) return;
-        if (isSpeaking) {
-          indicator.classList.remove('hidden');
-          indicator.classList.add('inline-flex');
-        } else {
-          indicator.classList.add('hidden');
-          indicator.classList.remove('inline-flex');
-        }
+      if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        window.speechSynthesis.cancel();
       }
-
-      stopAll() {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
-        if (this.fallbackAudioEl) {
-          this.fallbackAudioEl.pause();
-          this.fallbackAudioEl = null;
-        }
-        this.setSpeakingVisual(false);
+      const audioEl = document.getElementById('cloudTtsAudio');
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.removeAttribute('src');
       }
+      setSpeakingUI(false);
+    }
 
-      speak(text, force = false) {
-        const autoEnabled = document.getElementById('autoVoiceToggle')?.checked;
-        if (!force && !autoEnabled) return;
+    // Play Cloud Audio using single reusable <audio id="cloudTtsAudio"> with Server 1 -> Server 2 cascade
+    function playCloudTTS(text, startServer = 1, isUserGesture = false, chimeType = 'safe', previousReason = '') {
+      const audioEl = document.getElementById('cloudTtsAudio');
+      const chunks = splitIntoChunks(text, 145);
+      if (chunks.length === 0) return;
 
-        this.stopAll();
-        const chosenVoice = this.getChosenVoice();
-
-        // HANYA gunakan Web Speech API jika suara Bahasa Indonesia benar-benar terverifikasi
-        if (chosenVoice && 'speechSynthesis' in window) {
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'id-ID';
-          utter.voice = chosenVoice; // Terkunci mutlak ke suara Indonesia
-          utter.rate = 1.0;
-          utter.pitch = 1.0;
-
-          utter.onstart = () => this.setSpeakingVisual(true);
-          utter.onend = () => this.setSpeakingVisual(false);
-          utter.onerror = () => {
-            this.setSpeakingVisual(false);
-            this.speakViaIndonesianAudioFallback(text);
-          };
-
-          window.speechSynthesis.speak(utter);
-        } else {
-          // Jika OS tidak punya voice id-ID, gunakan Audio TTS Bahasa Indonesia agar TIDAK PERNAH bicara Inggris
-          this.speakViaIndonesianAudioFallback(text);
+      const buildUrl = (serverNum, chunk) => {
+        const q = encodeURIComponent(chunk);
+        if (serverNum === 1) {
+          return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=id&q=${q}`;
         }
-      }
+        return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=id&q=${q}`;
+      };
 
-      speakViaIndonesianAudioFallback(text) {
-        // Pecah kalimat per ~160 karakter agar pemutaran audio lancar
-        const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
-        let idx = 0;
+      let chunkIdx = 0;
+      let serverNum = startServer;
 
-        const playNext = () => {
-          if (idx >= chunks.length) {
-            this.setSpeakingVisual(false);
-            return;
+      const handleFinalFailure = (errDetail) => {
+        setSpeakingUI(false);
+        const fullReason = previousReason ? `${previousReason} | ${errDetail}` : errDetail;
+        setVoiceErrorLog(`Diagnostik TTS: ${fullReason}`);
+
+        if (isUserGesture) {
+          playChime(chimeType);
+          showToast(
+            `Gagal memutar TTS (${errDetail}). Tip: buka di Microsoft Edge untuk suara Gadis/Ardi offline atau cek jaringan. Nada konfirmasi dimainkan.`,
+            '🔔',
+            7000
+          );
+        }
+      };
+
+      const playCurrentChunk = () => {
+        if (chunkIdx >= chunks.length) {
+          setSpeakingUI(false);
+          setVoiceErrorLog('');
+          return;
+        }
+
+        const url = buildUrl(serverNum, chunks[chunkIdx]);
+        audioEl.onplaying = () => setSpeakingUI(true);
+        audioEl.onended = () => {
+          chunkIdx++;
+          playCurrentChunk();
+        };
+        audioEl.onerror = () => {
+          const mediaErr = audioEl.error ? `MediaError code ${audioEl.error.code}` : 'Audio cloud gagal dimuat atau diblokir jaringan/server';
+          if (serverNum === 1 && startServer === 1) {
+            serverNum = 2;
+            playCurrentChunk();
+          } else {
+            handleFinalFailure(`Server ${serverNum}: ${mediaErr}`);
           }
-          const segment = chunks[idx].trim();
-          idx++;
-          if (!segment) {
-            playNext();
-            return;
-          }
-
-          const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=id&q=${encodeURIComponent(segment)}`;
-          const audio = new Audio();
-          audio.referrerPolicy = 'no-referrer';
-          audio.src = url;
-          this.fallbackAudioEl = audio;
-
-          audio.onplay = () => this.setSpeakingVisual(true);
-          audio.onended = () => playNext();
-          audio.onerror = () => {
-            this.setSpeakingVisual(false);
-            showToast('Suara otomatis diblokir browser. Klik tombol "Tes Suara Indonesia" sekali untuk mengizinkan audio.', '🔊');
-          };
-
-          audio.play().catch(() => {
-            this.setSpeakingVisual(false);
-          });
         };
 
-        playNext();
+        audioEl.src = url;
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.catch((err) => {
+            const errName = err && err.name ? err.name : 'PlayError';
+            if (errName === 'NotAllowedError' && !isUserGesture) {
+              setSpeakingUI(false);
+              setVoiceErrorLog('Autoplay ditahan browser (NotAllowedError). Klik tombol "Tes Suara Indonesia" sekali.');
+              showToast('Suara otomatis ditahan browser. Klik tombol "Tes Suara Indonesia" sekali untuk mengizinkan audio.', '🔇', 6000);
+              return;
+            }
+            if (serverNum === 1 && startServer === 1) {
+              serverNum = 2;
+              playCurrentChunk();
+            } else {
+              handleFinalFailure(`Server ${serverNum}: ${errName}`);
+            }
+          });
+        }
+      };
+
+      playCurrentChunk();
+    }
+
+    // Play native Indonesian speechSynthesis synchronously inside click handler
+    function playNativeIndonesianSpeech(text, voiceObj, isUserGesture = false, chimeType = 'safe') {
+      if (!('speechSynthesis' in window) || !voiceObj) {
+        playCloudTTS(text, 1, isUserGesture, chimeType, 'speechSynthesis tidak tersedia');
+        return;
       }
+
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
+      window.speechSynthesis.resume();
+
+      const chunks = splitIntoChunks(text, 155);
+      if (chunks.length === 0) return;
+
+      let idx = 0;
+      let startedAny = false;
+      window.__ttsUtterances = [];
+
+      const speakNext = () => {
+        if (idx >= chunks.length) {
+          if (voiceState.watchdogTimer) clearTimeout(voiceState.watchdogTimer);
+          setSpeakingUI(false);
+          setVoiceErrorLog('');
+          return;
+        }
+
+        const utter = new SpeechSynthesisUtterance(chunks[idx]);
+        utter.voice = voiceObj;
+        utter.lang = voiceObj.lang || 'id-ID';
+        utter.rate = 1.0;
+        utter.pitch = 1.0;
+        window.__ttsUtterances.push(utter);
+
+        utter.onstart = () => {
+          startedAny = true;
+          if (voiceState.watchdogTimer) {
+            clearTimeout(voiceState.watchdogTimer);
+            voiceState.watchdogTimer = null;
+          }
+          setSpeakingUI(true);
+        };
+
+        utter.onend = () => {
+          idx++;
+          speakNext();
+        };
+
+        utter.onerror = (ev) => {
+          if (voiceState.watchdogTimer) {
+            clearTimeout(voiceState.watchdogTimer);
+            voiceState.watchdogTimer = null;
+          }
+          const code = ev && ev.error ? ev.error : 'synthesis-failed';
+          // Ignore intentional cancel when user re-clicks
+          if (code === 'canceled' || code === 'interrupted') {
+            setSpeakingUI(false);
+            return;
+          }
+          playCloudTTS(text, 1, isUserGesture, chimeType, `Native TTS error: ${code}`);
+        };
+
+        // Must invoke synchronously with NO setTimeout
+        window.speechSynthesis.speak(utter);
+      };
+
+      speakNext();
+
+      // Watchdog: if utterance doesn't start within 2500ms, silently cascade to Cloud TTS
+      voiceState.watchdogTimer = setTimeout(() => {
+        if (!startedAny) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          playCloudTTS(text, 1, isUserGesture, chimeType, 'Native TTS timeout (2500ms)');
+        }
+      }, 2500);
     }
 
-    const voiceManager = new IndonesianVoiceManager();
+    // Main Indonesian Voice Dispatcher
+    function speakIndonesian(text, { isUserGesture = false, chimeType = 'safe' } = {}) {
+      if (!isUserGesture && !document.getElementById('autoVoiceToggle').checked) {
+        return;
+      }
 
-    function onVoiceSelectChange() {
-      voiceManager.selectedVoiceURI = document.getElementById('voiceSelect').value;
-      voiceManager.updateVoiceUI();
+      if (isUserGesture) {
+        unlockAudioContext();
+      }
+
+      const mode = voiceState.selectedValue;
+
+      if (mode === 'chime-only') {
+        playChime(chimeType);
+        setVoiceErrorLog('Mode Nada Alarm Saja (Web Audio API) aktif.');
+        if (isUserGesture) showToast('Memutar nada konfirmasi (Web Audio API).', '🔔', 4000);
+        return;
+      }
+
+      if (mode.startsWith('native:')) {
+        const vIdx = parseInt(mode.split(':')[1], 10);
+        const voiceObj = voiceState.nativeVoices[vIdx];
+        if (voiceObj) {
+          playNativeIndonesianSpeech(text, voiceObj, isUserGesture, chimeType);
+          return;
+        }
+      }
+
+      if (mode === 'cloud-2') {
+        playCloudTTS(text, 2, isUserGesture, chimeType);
+        return;
+      }
+
+      playCloudTTS(text, 1, isUserGesture, chimeType);
     }
 
-    function testIndonesianVoice() {
-      voiceManager.speak(
-        'Halo, sistem suara kecerdasan buatan Smart Eco Node telah terkunci menggunakan Bahasa Indonesia dan siap memantau kondisi lingkungan.',
-        true
-      );
-      showToast('Memutar tes suara Bahasa Indonesia...', '🎙️');
+    function onTestVoiceClick() {
+      const sample = 'Halo, sistem suara Smart Eco Node aktif dalam bahasa Indonesia. Peringatan dini dan pembacaan prediksi siap digunakan.';
+      speakIndonesian(sample, { isUserGesture: true, chimeType: 'safe' });
     }
 
-    // =========================================================================
-    // 2. STATE DATA, KALKULASI VPD & REGRESI LINEAR (PREDIKSI WAKTU KEDEPAN)
-    // =========================================================================
+    function onSpeakForecastClick() {
+      if (!latestForecast || timeSeries.length === 0) {
+        speakIndonesian('Data sensor belum tersedia. Silakan tunggu koneksi ThingSpeak atau aktifkan mode simulasi.', {
+          isUserGesture: true,
+          chimeType: 'warn'
+        });
+        return;
+      }
+      const { latest, p15, p30, vpd } = latestForecast;
+      const fmt = (n) => n.toFixed(1).replace('.', ' koma ');
+      const text =
+        `Laporan Smart Eco Node. Suhu udara saat ini ${fmt(latest.temp)} derajat Celcius, kelembapan udara ${Math.round(latest.hum)} persen, kelembapan tanah ${Math.round(latest.soil)} persen, dan indeks gas ${Math.round(latest.gas)} persen. ` +
+        `Skor risiko A I saat ini ${Math.round(latest.risk)} dari 100 dengan nilai V P D ${fmt(vpd)} kilopascal. ` +
+        `Prediksi 15 menit ke depan: gas ${Math.round(p15.gas)} persen dan tanah ${Math.round(p15.soil)} persen. ` +
+        `Prediksi 30 menit ke depan: skor risiko A I ${Math.round(p30.risk)} dari 100.`;
+
+      const cType = (latest.gas > 40 || latest.risk > 65) ? 'danger' : (latest.soil < 30 ? 'warn' : 'safe');
+      speakIndonesian(text, { isUserGesture: true, chimeType: cType });
+    }
+
+    // ================= 4. DATA, VPD & LINEAR REGRESSION =================
     let currentMode = 'live';
-    let selectedChartMetric = 'risk';
+    let selectedMetric = 'risk';
     let countdown = 15;
-    let pollIntervalId = null;
-    let lastAutoAlertTime = 0;
-    const AUTO_ALERT_COOLDOWN = 20000;
-
-    // Buffer deret waktu (timestamp dalam ms + nilai sensor)
+    let pollTimer = null;
     let timeSeries = [];
-    let latestForecastSummary = null;
+    let latestForecast = null;
+    let lastAutoAlertMs = 0;
+    let lastStatusLevel = 'safe'; // 'safe' | 'warn' | 'danger'
+    const AUTO_ALERT_COOLDOWN = 25000;
 
-    // State khusus simulasi demo
-    let simState = { soil: 64, temp: 28.5, hum: 66, gas: 12 };
-
-    function showToast(msg, icon = 'ℹ️') {
-      const box = document.getElementById('toastBox');
-      document.getElementById('toastMsg').textContent = msg;
-      document.getElementById('toastIcon').textContent = icon;
-      box.classList.remove('hidden');
-      clearTimeout(box._t);
-      box._t = setTimeout(() => box.classList.add('hidden'), 4200);
+    function calcVPD(temp, rh) {
+      const svp = 0.61078 * Math.exp((17.27 * temp) / (temp + 237.3));
+      return Math.max(0, svp * (1 - rh / 100));
     }
 
-    function calculateVPD(tempC, rh) {
-      const svp = 0.61078 * Math.exp((17.27 * tempC) / (tempC + 237.3));
-      return Math.max(0, svp * (1.0 - rh / 100.0));
-    }
-
-    function computeAIRisk(tempC, rh, soil, gas, deltaGas = 0) {
-      const vpd = calculateVPD(tempC, rh);
+    function calcAIRisk(temp, rh, soil, gas, deltaGas = 0) {
+      const vpd = calcVPD(temp, rh);
       const skorGas = gas * 1.2;
       const skorLonjakan = deltaGas > 3 ? deltaGas * 2.5 : 0;
       const skorTanah = (100 - soil) * 0.45;
-      const skorVPD = Math.min(20, Math.max(0, vpd * 8.0));
-      return Math.min(100, Math.max(0, Math.round(skorGas + skorLonjakan + skorTanah + skorVPD)));
+      const skorVpd = Math.min(20, Math.max(0, vpd * 8.0));
+      return Math.min(100, Math.max(0, Math.round(skorGas + skorLonjakan + skorTanah + skorVpd)));
     }
 
-    /**
-     * Regresi Linear Kuadrat Terkecil (Least Squares) berbasis waktu aktual (menit)
-     * Mengembalikan { slopePerMin, intercept, predictAtMinutes(futureMin) }
-     */
-    function fitTimeLinearRegression(points, key, minVal = 0, maxVal = 100) {
+    function linearRegression(points, key, minVal = 0, maxVal = 100) {
       const n = points.length;
-      if (n === 0) {
-        return { slopePerMin: 0, predict: () => 0 };
-      }
-      if (n === 1) {
-        const val = points[0][key];
-        return { slopePerMin: 0, predict: () => val };
-      }
+      if (n === 0) return { slope: 0, predict: () => 0 };
+      const lastY = points[n - 1][key];
+      if (n === 1) return { slope: 0, predict: () => lastY };
 
       const t0 = points[0].timestamp;
-      const tLastMin = (points[n - 1].timestamp - t0) / 60000;
+      const spanMin = (points[n - 1].timestamp - t0) / 60000;
+      const useStep = spanMin < 0.1;
 
-      // Jika selisih waktu terlalu rapat (< 0.1 menit), gunakan interval langkah 0.25 menit (15 detik)
-      const useStepFallback = tLastMin < 0.1;
-
-      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+      let sx = 0, sy = 0, sxy = 0, sxx = 0;
       for (let i = 0; i < n; i++) {
-        const x = useStepFallback ? i * 0.25 : (points[i].timestamp - t0) / 60000;
+        const x = useStep ? i * 0.25 : (points[i].timestamp - t0) / 60000;
         const y = points[i][key];
-        sumX += x;
-        sumY += y;
-        sumXY += x * y;
-        sumXX += x * x;
+        sx += x;
+        sy += y;
+        sxy += x * y;
+        sxx += x * x;
       }
 
-      const denom = n * sumXX - sumX * sumX;
-      const currentX = useStepFallback ? (n - 1) * 0.25 : tLastMin;
-      const lastY = points[n - 1][key];
+      const denom = n * sxx - sx * sx;
+      if (Math.abs(denom) < 1e-9) return { slope: 0, predict: () => lastY };
 
-      if (Math.abs(denom) < 1e-9) {
-        return { slopePerMin: 0, predict: () => lastY };
-      }
+      let slope = (n * sxy - sx * sy) / denom;
+      const cap = key === 'temp' ? 0.6 : 2.5;
+      slope = Math.max(-cap, Math.min(cap, slope));
 
-      let slope = (n * sumXY - sumX * sumY) / denom;
-      // Redam kemiringan ekstrem agar proyeksi 30 menit tetap realistis secara fisis
-      const maxSlope = key === 'temp' ? 0.6 : 2.5;
-      slope = Math.max(-maxSlope, Math.min(maxSlope, slope));
-
-      // Jangkar garis prediksi dari nilai aktual terakhir agar transisi grafik mulus
       return {
-        slopePerMin: slope,
-        predict: (minutesAhead) => {
-          const rawPred = lastY + slope * minutesAhead;
-          return Math.min(maxVal, Math.max(minVal, rawPred));
-        }
+        slope,
+        predict: (minsAhead) => Math.min(maxVal, Math.max(minVal, lastY + slope * minsAhead))
       };
     }
 
-    function buildForecasts() {
+    function computeForecastSummary() {
       if (timeSeries.length === 0) return null;
-
       const latest = timeSeries[timeSeries.length - 1];
-      const regSoil = fitTimeLinearRegression(timeSeries, 'soil', 0, 100);
-      const regGas = fitTimeLinearRegression(timeSeries, 'gas', 0, 100);
-      const regTemp = fitTimeLinearRegression(timeSeries, 'temp', 10, 55);
-      const regHum = fitTimeLinearRegression(timeSeries, 'hum', 10, 100);
+      const vpd = calcVPD(latest.temp, latest.hum);
 
-      const horizons = [5, 15, 30];
-      const projections = {};
+      const rSoil = linearRegression(timeSeries, 'soil', 0, 100);
+      const rGas = linearRegression(timeSeries, 'gas', 0, 100);
+      const rTemp = linearRegression(timeSeries, 'temp', 10, 55);
+      const rHum = linearRegression(timeSeries, 'hum', 10, 100);
+      const rRisk = linearRegression(timeSeries, 'risk', 0, 100);
 
-      horizons.forEach(min => {
-        const pSoil = regSoil.predict(min);
-        const pGas = regGas.predict(min);
-        const pTemp = regTemp.predict(min);
-        const pHum = regHum.predict(min);
-        const pVpd = calculateVPD(pTemp, pHum);
-        const pRisk = computeAIRisk(pTemp, pHum, pSoil, pGas, regGas.slopePerMin > 1 ? 4 : 0);
-
-        projections[min] = {
-          minutes: min,
-          soil: pSoil,
-          gas: pGas,
-          temp: pTemp,
-          hum: pHum,
-          vpd: pVpd,
-          risk: pRisk
-        };
-      });
-
-      // Hitung estimasi waktu menuju kondisi kritis tanah (< 30%)
-      let soilEtaText = 'Aman stabil';
-      let soilMinutesToCritical = null;
-      if (latest.soil < 30) {
-        soilEtaText = 'Sudah kritis (<30%)';
-        soilMinutesToCritical = 0;
-      } else if (regSoil.slopePerMin < -0.08) {
-        const minsLeft = Math.round((latest.soil - 30) / Math.abs(regSoil.slopePerMin));
-        if (minsLeft <= 120) {
-          soilEtaText = `Kritis dalam ~${minsLeft} menit`;
-          soilMinutesToCritical = minsLeft;
-        }
-      }
-
-      // Hitung estimasi waktu menuju bahaya gas (> 40%)
-      let gasMinutesToDanger = null;
-      if (latest.gas > 40) {
-        gasMinutesToDanger = 0;
-      } else if (regGas.slopePerMin > 0.15) {
-        const minsLeft = Math.round((40 - latest.gas) / regGas.slopePerMin);
-        if (minsLeft <= 60) {
-          gasMinutesToDanger = minsLeft;
-        }
-      }
+      const makeHorizon = (m) => {
+        const soil = rSoil.predict(m);
+        const gas = rGas.predict(m);
+        const temp = rTemp.predict(m);
+        const hum = rHum.predict(m);
+        const risk = calcAIRisk(temp, hum, soil, gas, rGas.slope > 1 ? 4 : 0);
+        return { minutes: m, soil, gas, temp, hum, risk };
+      };
 
       return {
         latest,
+        vpd,
         slopes: {
-          soil: regSoil.slopePerMin,
-          gas: regGas.slopePerMin,
-          temp: regTemp.slopePerMin
+          soil: rSoil.slope,
+          gas: rGas.slope,
+          temp: rTemp.slope,
+          hum: rHum.slope,
+          risk: rRisk.slope
         },
-        projections,
-        soilEtaText,
-        soilMinutesToCritical,
-        gasMinutesToDanger
+        p5: makeHorizon(5),
+        p15: makeHorizon(15),
+        p30: makeHorizon(30)
       };
     }
 
-    // =========================================================================
-    // 3. PENGAMBILAN DATA THINGSPEAK & SIMULASI DEMO
-    // =========================================================================
-    async function fetchThingSpeakFeeds() {
+    // ================= 5. THINGSPEAK LIVE FETCH & DEMO SCENARIOS =================
+    function setConnPill(type, text) {
+      document.getElementById('connDot').className = `dot ${type}`;
+      document.getElementById('connText').textContent = text;
+    }
+
+    async function fetchThingSpeak() {
       const channelId = document.getElementById('channelIdInput').value.trim() || '3573635';
       const readKey = document.getElementById('readKeyInput').value.trim();
-
-      let url = `https://api.thingspeak.com/channels/${encodeURIComponent(channelId)}/feeds.json?results=20`;
-      if (readKey) {
-        url += `&api_key=${encodeURIComponent(readKey)}`;
-      }
+      let url = `https://api.thingspeak.com/channels/${encodeURIComponent(channelId)}/feeds.json?results=30`;
+      if (readKey) url += `&api_key=${encodeURIComponent(readKey)}`;
 
       try {
         const res = await fetch(url);
         if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
+          throw new Error(res.status === 404 ? 'Channel tidak ditemukan (404)' : res.status === 400 ? 'Channel Private / Read API Key salah' : `HTTP ${res.status}`);
         }
-        const data = await res.json();
-        const feeds = data.feeds || [];
-
+        const json = await res.json();
+        const feeds = json.feeds || [];
         if (feeds.length === 0) {
-          updateConnStatus('warn', `Channel ${channelId} Kosong`);
+          setConnPill('warn', `Channel ${channelId} kosong`);
           showToast('Channel ThingSpeak terhubung, tetapi belum ada data sensor masuk.', '📡');
           return;
         }
@@ -1636,505 +2540,63 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         feeds.forEach((f, idx) => {
           const ts = new Date(f.created_at).getTime();
           const soil = parseFloat(f.field1) || 0;
-          const act = parseInt(f.field2) || 0;
+          const act = parseInt(f.field2, 10) || 0;
           const temp = parseFloat(f.field3) || 28.0;
           const hum = parseFloat(f.field4) || 65.0;
           const gas = parseFloat(f.field5) || 0;
           const prevGas = idx > 0 ? parsed[idx - 1].gas : gas;
           let risk = parseFloat(f.field6);
-          if (isNaN(risk)) {
-            risk = computeAIRisk(temp, hum, soil, gas, gas - prevGas);
-          }
+          if (isNaN(risk)) risk = calcAIRisk(temp, hum, soil, gas, gas - prevGas);
 
           parsed.push({
             timestamp: ts,
-            label: new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-            soil,
-            actuator: act,
-            temp,
-            hum,
-            gas,
-            risk
+            label: new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.'),
+            soil, actuator: act, temp, hum, gas, risk
           });
         });
 
         timeSeries = parsed;
-        updateConnStatus('live', `Live: Channel ${channelId}`);
-        updateAllUI();
+        setConnPill('live', `Live: Channel ${channelId}`);
+        renderDashboard();
       } catch (err) {
-        updateConnStatus('err', 'Gagal Koneksi ThingSpeak');
-        showToast(`Gagal memuat ThingSpeak (${err.message}). Jika channel Private, masukkan Read API Key.`, '⚠️');
+        setConnPill('err', 'Gagal Live ThingSpeak');
+        document.getElementById('aiHeadline').textContent = `Tidak dapat memuat Channel ${channelId}`;
+        document.getElementById('aiNarrative').textContent =
+          `Keterangan: ${err.message}. Pastikan Channel bersifat Public di tab Sharing ThingSpeak, atau masukkan Read API Key lalu klik "Live ThingSpeak", atau klik "Mode Simulasi Demo".`;
+        showToast(`Gagal mengambil data ThingSpeak: ${err.message}. Gunakan Mode Simulasi Demo jika sedang offline.`, '⚠️', 6500);
       }
     }
 
-    function appendDemoPoint(customValues = null) {
-      const now = Date.now();
-      const jitter = (r) => (Math.random() - 0.5) * r;
-
-      const soil = customValues ? customValues.soil : Math.min(100, Math.max(0, Math.round(simState.soil + jitter(2))));
-      const temp = customValues ? customValues.temp : parseFloat((simState.temp + jitter(0.3)).toFixed(1));
-      const hum = customValues ? customValues.hum : Math.min(100, Math.max(20, Math.round(simState.hum + jitter(2))));
-      const gas = customValues ? customValues.gas : Math.min(100, Math.max(0, Math.round(simState.gas + jitter(2))));
-
-      const prevGas = timeSeries.length > 0 ? timeSeries[timeSeries.length - 1].gas : gas;
-      const risk = computeAIRisk(temp, hum, soil, gas, gas - prevGas);
-      const act = (soil < 30 || gas > 40 || risk > 65) ? 1 : 0;
-
-      if (timeSeries.length >= 20) timeSeries.shift();
-      timeSeries.push({
-        timestamp: now,
-        label: new Date(now).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-        soil,
-        actuator: act,
-        temp,
-        hum,
-        gas,
-        risk
-      });
-
-      updateAllUI();
-    }
-
-    function triggerSimScenario(type) {
+    function applyScenario(kind) {
       const now = Date.now();
       timeSeries = [];
-
-      if (type === 'normal') {
-        simState = { soil: 65, temp: 28.2, hum: 66, gas: 11 };
-        for (let i = 9; i >= 0; i--) {
-          const ts = now - i * 60000;
-          const s = 66 - (9 - i) * 0.1;
-          const g = 11 + ((i % 2 === 0) ? 0.5 : -0.5);
-          timeSeries.push({
-            timestamp: ts,
-            label: new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-            soil: Math.round(s),
-            actuator: 0,
-            temp: 28.2,
-            hum: 66,
-            gas: Math.round(g),
-            risk: computeAIRisk(28.2, 66, s, g, 0)
-          });
-        }
-        showToast('Skenario Normal Stabil dimuat.', '✅');
-      } else if (type === 'gas') {
-        // Simulasikan tren gas naik bertahap selama 10 menit terakhir
-        simState = { soil: 58, temp: 31.0, hum: 58, gas: 38 };
-        for (let i = 9; i >= 0; i--) {
-          const ts = now - i * 60000;
-          const step = 9 - i; // 0 .. 9
-          const g = Math.round(14 + step * 2.7); // naik ~2.7% per menit menuju 38%
-          const r = computeAIRisk(31.0, 58, 58, g, 3);
-          timeSeries.push({
-            timestamp: ts,
-            label: new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-            soil: 58,
-            actuator: g > 40 ? 1 : 0,
-            temp: 31.0,
-            hum: 58,
-            gas: g,
-            risk: r
-          });
-        }
-        showToast('Simulasi Tren Gas Naik dijalankan! Perhatikan proyeksi +5 dan +15 menit.', '🔥');
-      } else if (type === 'dry') {
-        // Simulasikan tanah mengering bertahap menuju ambang <30%
-        simState = { soil: 36, temp: 33.8, hum: 44, gas: 12 };
-        for (let i = 9; i >= 0; i--) {
-          const ts = now - i * 60000;
-          const step = 9 - i;
-          const s = Math.round(52 - step * 1.8); // turun ~1.8% per menit menuju 36%
-          const r = computeAIRisk(33.8, 44, s, 12, 0);
-          timeSeries.push({
-            timestamp: ts,
-            label: new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-            soil: s,
-            actuator: s < 30 ? 1 : 0,
-            temp: 33.8,
-            hum: 44,
-            gas: 12,
-            risk: r
-          });
-        }
-        showToast('Simulasi Tanah Mengering dijalankan! Cek estimasi waktu menuju kritis.', '🌵');
-      }
-
-      syncSlidersWithSimState();
-      updateAllUI();
-    }
-
-    function syncSlidersWithSimState() {
-      document.getElementById('sliderGas').value = simState.gas;
-      document.getElementById('sliderGasLabel').textContent = `${simState.gas}%`;
-      document.getElementById('sliderSoil').value = simState.soil;
-      document.getElementById('sliderSoilLabel').textContent = `${simState.soil}%`;
-      document.getElementById('sliderTemp').value = simState.temp;
-      document.getElementById('sliderTempLabel').textContent = `${simState.temp}°C`;
-      document.getElementById('sliderHum').value = simState.hum;
-      document.getElementById('sliderHumLabel').textContent = `${simState.hum}%`;
-    }
-
-    function applyManualSliders() {
-      simState.gas = parseInt(document.getElementById('sliderGas').value);
-      simState.soil = parseInt(document.getElementById('sliderSoil').value);
-      simState.temp = parseFloat(document.getElementById('sliderTemp').value);
-      simState.hum = parseInt(document.getElementById('sliderHum').value);
-      syncSlidersWithSimState();
-      appendDemoPoint(simState);
-    }
-
-    // =========================================================================
-    // 4. PEMBARUAN TAMPILAN UI, KARTU PREDIKSI & NARASI SUARA INDONESIA
-    // =========================================================================
-    function updateAllUI() {
-      const forecast = buildForecasts();
-      if (!forecast) return;
-      latestForecastSummary = forecast;
-
-      const { latest, slopes, projections, soilEtaText, soilMinutesToCritical, gasMinutesToDanger } = forecast;
-      const vpdNow = calculateVPD(latest.temp, latest.hum);
-
-      // Update Kartu Real-Time
-      document.getElementById('valRisk').textContent = Math.round(latest.risk);
-      document.getElementById('barRisk').style.width = `${latest.risk}%`;
-      document.getElementById('barRisk').className = `h-2 rounded-full transition-all duration-500 ${
-        latest.risk > 65 ? 'bg-rose-500' : latest.risk > 40 ? 'bg-amber-400' : 'bg-emerald-500'
-      }`;
-
-      document.getElementById('valGas').textContent = Math.round(latest.gas);
-      document.getElementById('barGas').style.width = `${latest.gas}%`;
-      document.getElementById('barGas').className = `h-2 rounded-full transition-all duration-500 ${
-        latest.gas > 40 ? 'bg-rose-500' : 'bg-emerald-500'
-      }`;
-      const signGas = slopes.gas >= 0 ? '+' : '';
-      document.getElementById('rateGasText').textContent = `Laju: ${signGas}${slopes.gas.toFixed(1)}%/mnt`;
-
-      const badgeGas = document.getElementById('badgeGas');
-      badgeGas.textContent = latest.gas > 40 ? 'BAHAYA' : 'Aman';
-      badgeGas.className = `px-2 py-0.5 rounded-lg text-[11px] font-semibold ${
-        latest.gas > 40 ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'
-      }`;
-
-      document.getElementById('valSoil').textContent = Math.round(latest.soil);
-      document.getElementById('barSoil').style.width = `${latest.soil}%`;
-      const etaEl = document.getElementById('soilEtaBadge');
-      etaEl.textContent = soilEtaText;
-      etaEl.className = `ml-auto text-xs font-semibold ${
-        soilMinutesToCritical !== null ? 'text-amber-400' : 'text-emerald-400'
-      }`;
-
-      const badgeSoil = document.getElementById('badgeSoil');
-      badgeSoil.textContent = latest.soil < 30 ? 'Kering' : 'Cukup';
-      badgeSoil.className = `px-2 py-0.5 rounded-lg text-[11px] font-semibold ${
-        latest.soil < 30 ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'
-      }`;
-
-      document.getElementById('valTemp').textContent = latest.temp.toFixed(1);
-      document.getElementById('barTemp').style.width = `${Math.min(100, (latest.temp / 50) * 100)}%`;
-
-      document.getElementById('valHum').textContent = Math.round(latest.hum);
-      document.getElementById('barHum').style.width = `${latest.hum}%`;
-      document.getElementById('vpdBadge').textContent = `VPD ${vpdNow.toFixed(2)} kPa`;
-
-      const valAct = document.getElementById('valActuator');
-      const ledAct = document.getElementById('actuatorLed');
-      if (latest.actuator === 1) {
-        valAct.textContent = 'AKTIF (ON)';
-        valAct.className = 'text-2xl font-extrabold text-rose-400';
-        ledAct.className = 'h-3 w-3 rounded-full bg-rose-500 animate-ping';
-      } else {
-        valAct.textContent = 'STANDBY (OFF)';
-        valAct.className = 'text-2xl font-extrabold text-emerald-400';
-        ledAct.className = 'h-3 w-3 rounded-full bg-emerald-500';
-      }
-
-      // Update 3 Kartu Proyeksi (+5, +15, +30 Menit)
-      [5, 15, 30].forEach(min => {
-        const p = projections[min];
-        document.getElementById(`f${min}Risk`).textContent = `${Math.round(p.risk)} / 100`;
-        document.getElementById(`f${min}Gas`).textContent = `${p.gas.toFixed(1)} %`;
-        document.getElementById(`f${min}Soil`).textContent = `${p.soil.toFixed(1)} %`;
-        document.getElementById(`f${min}Env`).textContent = `${p.temp.toFixed(1)}°C | ${Math.round(p.hum)}% | ${p.vpd.toFixed(2)}kPa`;
-
-        const stEl = document.getElementById(`f${min}Status`);
-        if (p.gas > 40 || p.risk > 65) {
-          stEl.textContent = 'BAHAYA';
-          stEl.className = 'text-xs font-extrabold text-rose-400';
-        } else if (p.soil < 30 || p.risk > 45) {
-          stEl.textContent = 'WASPADA';
-          stEl.className = 'text-xs font-extrabold text-amber-400';
-        } else {
-          stEl.textContent = 'AMAN';
-          stEl.className = 'text-xs font-extrabold text-emerald-400';
-        }
-      });
-
-      // Susun Narasi Dinamis Bahasa Indonesia
-      const p15 = projections[15];
-      const p30 = projections[30];
-      let narasi = '';
-      let etaPill = 'Proyeksi 30 Menit: Stabil';
-
-      if (latest.gas > 40 || latest.risk > 65) {
-        etaPill = 'DARURAT AKTIF';
-        narasi = `Peringatan bahaya saat ini! Kadar gas mencapai ${Math.round(latest.gas)} persen dengan skor risiko ${Math.round(latest.risk)} dari 100. Jika tren berlanjut, dalam 15 menit kedepan gas diprediksi berada di angka ${p15.gas.toFixed(1)} persen. Segera buka ventilasi dan periksa sumber gas.`;
-      } else if (gasMinutesToDanger !== null) {
-        etaPill = `Bahaya Gas ~${gasMinutesToDanger} mnt`;
-        narasi = `Deteksi dini tren kenaikan gas sebesar ${slopes.gas.toFixed(1)} persen per menit! Meskipun saat ini masih ${Math.round(latest.gas)} persen, AI memprediksi ambang bahaya 40 persen akan terlewati dalam sekitar ${gasMinutesToDanger} menit kedepan (mencapai ${p15.gas.toFixed(1)} persen pada menit ke-15).`;
-      } else if (latest.soil < 30 || soilMinutesToCritical !== null) {
-        etaPill = soilMinutesToCritical === 0 ? 'Tanah Kritis (<30%)' : `Kering dalam ~${soilMinutesToCritical} mnt`;
-        narasi = soilMinutesToCritical === 0
-          ? `Kelembapan tanah saat ini ${Math.round(latest.soil)} persen dan sudah berada di bawah batas optimal 30 persen. Sistem mengaktifkan irigasi otomatis untuk memulihkan kadar air tanah.`
-          : `Kelembapan tanah saat ini ${Math.round(latest.soil)} persen dengan tren penurunan. AI memprediksi tanah akan mencapai batas kritis di bawah 30 persen dalam sekitar ${soilMinutesToCritical} menit kedepan (menjadi ${p30.soil.toFixed(1)} persen pada menit ke-30).`;
-      } else {
-        narasi = `Kondisi lingkungan terpantau aman dan stabil. Dalam 15 hingga 30 menit kedepan, kelembapan tanah diprediksi stabil di kisaran ${p15.soil.toFixed(0)} hingga ${p30.soil.toFixed(0)} persen, indeks gas aman pada ${p30.gas.toFixed(0)} persen, dan indeks penguapan VPD sebesar ${p15.vpd.toFixed(2)} kilopaskal.`;
-      }
-
-      document.getElementById('narrativeBoxText').textContent = narasi;
-      document.getElementById('etaSummaryPill').textContent = etaPill;
-      document.getElementById('lastUpdatedText').textContent = `Pembaruan: ${latest.label}`;
-
-      // Update Banner Atas & Trigger Peringatan Suara Bahasa Indonesia Otomatis
-      const banner = document.getElementById('aiBanner');
-      const pill = document.getElementById('aiStatusPill');
-      const headline = document.getElementById('aiHeadline');
-      const rec = document.getElementById('aiRecommendation');
-      const nowMs = Date.now();
-
-      if (latest.gas > 40 || latest.risk > 65) {
-        banner.className = 'rounded-3xl border border-rose-500/50 bg-gradient-to-r from-rose-950/80 via-slate-900 to-slate-900 p-5 sm:p-6 shadow-xl transition-all';
-        pill.className = 'px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse';
-        pill.textContent = 'STATUS AI: BAHAYA DARURAT';
-        headline.textContent = `Terdeteksi lonjakan gas (${Math.round(latest.gas)}%) — AI Risk Score ${Math.round(latest.risk)}/100!`;
-        rec.textContent = narasi;
-
-        if (nowMs - lastAutoAlertTime > AUTO_ALERT_COOLDOWN) {
-          lastAutoAlertTime = nowMs;
-          voiceManager.speak(
-            `Peringatan bahaya! Terdeteksi konsentrasi gas sebesar ${Math.round(latest.gas)} persen dengan skor risiko ${Math.round(latest.risk)}. Segera aktifkan ventilasi udara.`
-          );
-        }
-      } else if (gasMinutesToDanger !== null || latest.soil < 30 || soilMinutesToCritical !== null) {
-        banner.className = 'rounded-3xl border border-amber-500/50 bg-gradient-to-r from-amber-950/70 via-slate-900 to-slate-900 p-5 sm:p-6 shadow-xl transition-all';
-        pill.className = 'px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        pill.textContent = 'STATUS AI: PERINGATAN DINI (PREDIKTIF)';
-        headline.textContent = gasMinutesToDanger !== null
-          ? `Prediksi AI: Gas berpotensi mencapai ambang bahaya dalam ~${gasMinutesToDanger} menit!`
-          : `Prediksi AI: Kelembapan tanah (${Math.round(latest.soil)}%) menuju batas kritis irigasi.`;
-        rec.textContent = narasi;
-
-        if (nowMs - lastAutoAlertTime > AUTO_ALERT_COOLDOWN) {
-          lastAutoAlertTime = nowMs;
-          voiceManager.speak(narasi);
-        }
-      } else {
-        banner.className = 'rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 p-5 sm:p-6 shadow-xl transition-all';
-        pill.className = 'px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-        pill.textContent = 'STATUS AI: AMAN & OPTIMAL';
-        headline.textContent = 'Kondisi mikroklimat stabil dan tidak terdeteksi kebocoran gas.';
-        rec.textContent = narasi;
-      }
-
-      drawForecastCanvas();
-    }
-
-    function speakFullForecastAnalysis() {
-      const narasi = document.getElementById('narrativeBoxText').textContent;
-      voiceManager.speak(`Laporan prediksi Smart Eco Node. ${narasi}`, true);
-    }
-
-    // =========================================================================
-    // 5. GRAFIK HTML5 CANVAS MANDIRI (HISTORIS + PROYEKSI +5, +15, +30 MENIT)
-    // =========================================================================
-    function switchChartMetric(metric) {
-      selectedChartMetric = metric;
-      ['risk', 'gas', 'soil', 'temp'].forEach(m => {
-        const btn = document.getElementById(`tab-${m}`);
-        if (m === metric) {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition cursor-pointer';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer';
-        }
-      });
-      drawForecastCanvas();
-    }
-
-    function drawForecastCanvas() {
-      const canvas = document.getElementById('forecastCanvas');
-      if (!canvas || !latestForecastSummary) return;
-
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(300, rect.width * dpr);
-      canvas.height = Math.max(240, rect.height * dpr);
-
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-
-      const W = rect.width;
-      const H = rect.height;
-      ctx.clearRect(0, 0, W, H);
-
-      const metricConfig = {
-        risk: { title: 'Grafik: AI Risk Score (0–100)', color: '#a855f7', max: 100, dangerAbove: 65, unit: '' },
-        gas: { title: 'Grafik: Indeks Gas MQ-2 (%)', color: '#f43f5e', max: 100, dangerAbove: 40, unit: '%' },
-        soil: { title: 'Grafik: Kelembapan Tanah (%)', color: '#38bdf8', max: 100, dangerBelow: 30, unit: '%' },
-        temp: { title: 'Grafik: Suhu Udara (°C)', color: '#fbbf24', max: 50, dangerAbove: 36, unit: '°C' }
+      const presets = {
+        normal:   { s0: 66, sStep: -0.1, g0: 9,  gStep: 0.1, t0: 28.0, tStep: 0.05, h0: 67, hStep: -0.1 },
+        dry:      { s0: 44, sStep: -2.0, g0: 11, gStep: 0.1, t0: 32.5, tStep: 0.2,  h0: 48, hStep: -0.6 },
+        gas:      { s0: 58, sStep: -0.1, g0: 20, gStep: 2.8, t0: 30.2, tStep: 0.1,  h0: 60, hStep: -0.2 },
+        critical: { s0: 26, sStep: -1.2, g0: 46, gStep: 3.2, t0: 34.0, tStep: 0.25, h0: 42, hStep: -0.8 }
       };
+      const p = presets[kind] || presets.normal;
 
-      const cfg = metricConfig[selectedChartMetric];
-      document.getElementById('chartMetricTitle').textContent = cfg.title;
+      for (let i = 0; i < 12; i++) {
+        const ts = now - (11 - i) * 60000;
+        const soil = Math.min(100, Math.max(0, Math.round(p.s0 + p.sStep * i)));
+        const gas = Math.min(100, Math.max(0, Math.round(p.g0 + p.gStep * i)));
+        const temp = parseFloat((p.t0 + p.tStep * i).toFixed(1));
+        const hum = Math.min(100, Math.max(15, Math.round(p.h0 + p.hStep * i)));
+        const deltaGas = i > 0 ? Math.max(0, gas - timeSeries[i - 1].gas) : 0;
+        const risk = calcAIRisk(temp, hum, soil, gas, deltaGas);
+        const act = (soil < 30 || gas > 40 || risk > 65) ? 1 : 0;
 
-      // Ambil maksimal 10 titik historis terakhir + 3 titik proyeksi (+5m, +15m, +30m)
-      const histSlice = timeSeries.slice(-10);
-      const proj = latestForecastSummary.projections;
-
-      const allPoints = [
-        ...histSlice.map(pt => ({ label: pt.label, val: pt[selectedChartMetric], isFuture: false })),
-        { label: '+5m', val: proj[5][selectedChartMetric], isFuture: true },
-        { label: '+15m', val: proj[15][selectedChartMetric], isFuture: true },
-        { label: '+30m', val: proj[30][selectedChartMetric], isFuture: true }
-      ];
-
-      const padLeft = 44;
-      const padRight = 24;
-      const padTop = 22;
-      const padBottom = 34;
-      const plotW = W - padLeft - padRight;
-      const plotH = H - padTop - padBottom;
-
-      const yToPx = (v) => padTop + plotH - (Math.min(cfg.max, Math.max(0, v)) / cfg.max) * plotH;
-      const xToPx = (i) => padLeft + (allPoints.length <= 1 ? 0 : (i / (allPoints.length - 1)) * plotW);
-
-      // Gambar Zona Ambang Bahaya
-      if (cfg.dangerAbove !== undefined) {
-        const yDanger = yToPx(cfg.dangerAbove);
-        ctx.fillStyle = 'rgba(244, 63, 94, 0.10)';
-        ctx.fillRect(padLeft, padTop, plotW, yDanger - padTop);
-
-        ctx.strokeStyle = 'rgba(244, 63, 94, 0.5)';
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(padLeft, yDanger);
-        ctx.lineTo(padLeft + plotW, yDanger);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      } else if (cfg.dangerBelow !== undefined) {
-        const yDanger = yToPx(cfg.dangerBelow);
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.10)';
-        ctx.fillRect(padLeft, yDanger, plotW, padTop + plotH - yDanger);
-
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(padLeft, yDanger);
-        ctx.lineTo(padLeft + plotW, yDanger);
-        ctx.stroke();
-        ctx.setLineDash([]);
+        timeSeries.push({
+          timestamp: ts,
+          label: new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.'),
+          soil, actuator: act, temp, hum, gas, risk
+        });
       }
 
-      // Garis Grid Horizontal & Label Sumbu Y
-      ctx.font = '11px Inter, sans-serif';
-      ctx.fillStyle = '#94a3b8';
-      ctx.textAlign = 'right';
-      const steps = 5;
-      for (let s = 0; s <= steps; s++) {
-        const val = (cfg.max / steps) * s;
-        const y = yToPx(val);
-        ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(padLeft + plotW, y);
-        ctx.stroke();
-        ctx.fillText(`${Math.round(val)}`, padLeft - 8, y + 4);
-      }
-
-      // Garis pemisah vertikal antara "Sekarang" dan "Masa Depan"
-      const lastHistIdx = histSlice.length - 1;
-      if (lastHistIdx >= 0) {
-        const xNow = xToPx(lastHistIdx);
-        ctx.fillStyle = 'rgba(6, 182, 212, 0.06)';
-        ctx.fillRect(xNow, padTop, padLeft + plotW - xNow, plotH);
-
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
-        ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        ctx.moveTo(xNow, padTop);
-        ctx.lineTo(xNow, padTop + plotH);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      // Gambar Garis Historis (Utuh)
-      ctx.strokeStyle = cfg.color;
-      ctx.lineWidth = 2.8;
-      ctx.beginPath();
-      for (let i = 0; i <= lastHistIdx; i++) {
-        const x = xToPx(i);
-        const y = yToPx(allPoints[i].val);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Gambar Garis Proyeksi Masa Depan (Putus-Putus Cyan)
-      if (lastHistIdx >= 0) {
-        ctx.strokeStyle = '#22d3ee';
-        ctx.lineWidth = 2.8;
-        ctx.setLineDash([6, 5]);
-        ctx.beginPath();
-        ctx.moveTo(xToPx(lastHistIdx), yToPx(allPoints[lastHistIdx].val));
-        for (let i = lastHistIdx + 1; i < allPoints.length; i++) {
-          ctx.lineTo(xToPx(i), yToPx(allPoints[i].val));
-        }
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      // Gambar Titik & Label Sumbu X
-      ctx.textAlign = 'center';
-      allPoints.forEach((pt, i) => {
-        const x = xToPx(i);
-        const y = yToPx(pt.val);
-
-        ctx.beginPath();
-        ctx.arc(x, y, pt.isFuture ? 5 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = pt.isFuture ? '#22d3ee' : cfg.color;
-        ctx.fill();
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Tampilkan angka pada titik masa depan (+5m, +15m, +30m)
-        if (pt.isFuture || i === lastHistIdx) {
-          ctx.fillStyle = pt.isFuture ? '#67e8f9' : '#f8fafc';
-          ctx.font = 'bold 11px Inter, sans-serif';
-          const dispVal = selectedChartMetric === 'temp' ? pt.val.toFixed(1) : Math.round(pt.val);
-          ctx.fillText(`${dispVal}${cfg.unit}`, x, y - 10);
-        }
-
-        // Label waktu di bawah sumbu X
-        if (allPoints.length <= 10 || i % 2 === 0 || pt.isFuture) {
-          ctx.fillStyle = pt.isFuture ? '#22d3ee' : '#94a3b8';
-          ctx.font = pt.isFuture ? 'bold 11px Inter, sans-serif' : '10px Inter, sans-serif';
-          ctx.fillText(pt.label, x, padTop + plotH + 18);
-        }
-      });
-    }
-
-    window.addEventListener('resize', () => drawForecastCanvas());
-
-    // =========================================================================
-    // 6. KONTROL MODE LIVE / DEMO & UNDUH FILE INDEX.HTML
-    // =========================================================================
-    function updateConnStatus(type, text) {
-      const dot = document.getElementById('connDot');
-      const label = document.getElementById('connText');
-      label.textContent = text;
-      if (type === 'live') dot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse';
-      else if (type === 'demo') dot.className = 'h-2.5 w-2.5 rounded-full bg-indigo-400 animate-pulse';
-      else if (type === 'err') dot.className = 'h-2.5 w-2.5 rounded-full bg-rose-500';
-      else dot.className = 'h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse';
+      setConnPill('demo', `Simulasi: ${kind.toUpperCase()}`);
+      renderDashboard(true);
     }
 
     function setMode(mode) {
@@ -2144,56 +2606,355 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const demoPanel = document.getElementById('demoControlPanel');
 
       if (mode === 'live') {
-        btnLive.className = 'w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-600/20 transition cursor-pointer';
-        btnDemo.className = 'w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer';
-        demoPanel.classList.add('hidden');
-        fetchThingSpeakFeeds();
+        btnLive.className = 'btn btn-emerald';
+        btnDemo.className = 'btn btn-slate';
+        demoPanel.classList.remove('open');
+        fetchThingSpeak();
       } else {
-        btnDemo.className = 'w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-600/20 transition cursor-pointer';
-        btnLive.className = 'w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer';
-        demoPanel.classList.remove('hidden');
-        updateConnStatus('demo', 'Mode Simulasi Demo');
-        if (timeSeries.length < 3) {
-          triggerSimScenario('normal');
-        }
+        btnLive.className = 'btn btn-slate';
+        btnDemo.className = 'btn btn-indigo';
+        demoPanel.classList.add('open');
+        applyScenario('normal');
       }
       countdown = 15;
     }
 
+    // ================= 6. RENDER UI & AUTO ALERTS =================
+    function fmtSlope(val, unit = '%') {
+      const sign = val >= 0 ? '+' : '';
+      return `Laju: ${sign}${val.toFixed(1)}${unit}/mnt`;
+    }
+
+    function renderDashboard(forceAlertCheck = false) {
+      const summary = computeForecastSummary();
+      if (!summary) return;
+      latestForecast = summary;
+
+      const { latest, vpd, slopes, p5, p15, p30 } = summary;
+
+      // 1. Metric Cards
+      document.getElementById('valRisk').textContent = Math.round(latest.risk);
+      document.getElementById('slopeRisk').textContent = fmtSlope(slopes.risk, '');
+      const barRisk = document.getElementById('barRisk');
+      barRisk.style.width = `${latest.risk}%`;
+      barRisk.style.backgroundColor = latest.risk > 65 ? '#f43f5e' : latest.risk > 40 ? '#f59e0b' : '#10b981';
+
+      document.getElementById('valGas').textContent = Math.round(latest.gas);
+      document.getElementById('slopeGas').textContent = fmtSlope(slopes.gas, '%');
+      const barGas = document.getElementById('barGas');
+      barGas.style.width = `${latest.gas}%`;
+      barGas.style.backgroundColor = latest.gas > 40 ? '#f43f5e' : '#10b981';
+      const badgeGas = document.getElementById('badgeGas');
+      badgeGas.textContent = latest.gas > 40 ? 'BAHAYA' : latest.gas > 25 ? 'Waspada' : 'Aman';
+      badgeGas.className = `badge ${latest.gas > 40 ? 'badge-rose' : latest.gas > 25 ? 'badge-amber' : 'badge-emerald'}`;
+
+      document.getElementById('valSoil').textContent = Math.round(latest.soil);
+      document.getElementById('slopeSoil').textContent = fmtSlope(slopes.soil, '%');
+      const barSoil = document.getElementById('barSoil');
+      barSoil.style.width = `${latest.soil}%`;
+      barSoil.style.backgroundColor = latest.soil < 30 ? '#f59e0b' : '#0ea5e9';
+      const badgeSoil = document.getElementById('badgeSoil');
+      badgeSoil.textContent = latest.soil < 30 ? 'Kering' : latest.soil < 45 ? 'Waspada' : 'Cukup';
+      badgeSoil.className = `badge ${latest.soil < 30 ? 'badge-rose' : latest.soil < 45 ? 'badge-amber' : 'badge-emerald'}`;
+
+      document.getElementById('valTemp').textContent = latest.temp.toFixed(1);
+      document.getElementById('slopeTemp').textContent = fmtSlope(slopes.temp, '°C');
+      document.getElementById('barTemp').style.width = `${Math.min(100, (latest.temp / 50) * 100)}%`;
+      const badgeTemp = document.getElementById('badgeTemp');
+      badgeTemp.textContent = latest.temp > 34 ? 'Panas' : latest.temp < 20 ? 'Dingin' : 'Ideal';
+      badgeTemp.className = `badge ${latest.temp > 34 ? 'badge-amber' : 'badge-emerald'}`;
+
+      document.getElementById('valHum').textContent = Math.round(latest.hum);
+      document.getElementById('slopeHum').textContent = fmtSlope(slopes.hum, '%');
+      document.getElementById('barHum').style.width = `${latest.hum}%`;
+      const badgeHum = document.getElementById('badgeHum');
+      badgeHum.textContent = latest.hum < 45 ? 'Kering' : latest.hum > 85 ? 'Lembap' : 'Normal';
+      badgeHum.className = `badge ${latest.hum < 45 ? 'badge-amber' : 'badge-cyan'}`;
+
+      document.getElementById('valVpd').textContent = vpd.toFixed(2);
+      document.getElementById('barVpd').style.width = `${Math.min(100, (vpd / 3.0) * 100)}%`;
+      const badgeAct = document.getElementById('badgeActuator');
+      badgeAct.textContent = latest.actuator === 1 ? 'ON' : 'OFF';
+      badgeAct.className = `badge ${latest.actuator === 1 ? 'badge-rose badge-pulse' : 'badge-emerald'}`;
+      document.getElementById('actuatorFoot').textContent = latest.actuator === 1
+        ? 'Buzzer / Pompa pin D5 sedang AKTIF'
+        : 'Buzzer / Pompa pin D5 dalam kondisi standby';
+
+      // 2. Hero Panel & Escalation Logic
+      const hero = document.getElementById('aiHero');
+      const statusBadge = document.getElementById('aiStatusBadge');
+      const headline = document.getElementById('aiHeadline');
+      const narrative = document.getElementById('aiNarrative');
+      document.getElementById('lastUpdatedLabel').textContent = `Pembaruan: ${latest.label}`;
+
+      let level = 'safe';
+      if (latest.gas > 40 || latest.risk > 65) level = 'danger';
+      else if (latest.soil < 30 || latest.risk > 40 || p15.gas > 40) level = 'warn';
+
+      const statusEscalated =
+        (level === 'danger' && lastStatusLevel !== 'danger') ||
+        (level === 'warn' && lastStatusLevel === 'safe');
+      lastStatusLevel = level;
+
+      if (level === 'danger') {
+        hero.className = 'hero-panel state-danger';
+        statusBadge.className = 'badge badge-rose badge-pulse';
+        statusBadge.textContent = 'STATUS AI: BAHAYA KRITIS';
+        headline.textContent = `Terdeteksi bahaya gas (${Math.round(latest.gas)}%) atau skor risiko tinggi (${Math.round(latest.risk)}/100)!`;
+        narrative.textContent = `Prediksi 15 menit ke depan: gas ${Math.round(p15.gas)}%, tanah ${Math.round(p15.soil)}%, VPD ${vpd.toFixed(2)} kilopascal. Proyeksi 30 menit: AI Risk Score ${Math.round(p30.risk)}/100. Segera buka ventilasi udara!`;
+      } else if (level === 'warn') {
+        hero.className = 'hero-panel state-warn';
+        statusBadge.className = 'badge badge-amber';
+        statusBadge.textContent = 'STATUS AI: WASPADA';
+        headline.textContent = latest.soil < 30
+          ? `Kelembapan tanah rendah (${Math.round(latest.soil)}%) — irigasi otomatis diperlukan.`
+          : `Tren sensor mendekati ambang batas dalam 15–30 menit ke depan.`;
+        narrative.textContent = `Nilai VPD saat ini ${vpd.toFixed(2)} kilopascal. Prediksi 15 menit ke depan: kelembapan tanah ${Math.round(p15.soil)}% dan gas ${Math.round(p15.gas)}%. Prediksi 30 menit: AI Risk Score ${Math.round(p30.risk)}/100.`;
+      } else {
+        hero.className = 'hero-panel';
+        statusBadge.className = 'badge badge-emerald';
+        statusBadge.textContent = 'STATUS AI: AMAN & OPTIMAL';
+        headline.textContent = 'Kondisi mikroklimat stabil dan tidak terdeteksi kebocoran gas.';
+        narrative.textContent = `Nilai VPD saat ini ${vpd.toFixed(2)} kilopascal. Berdasarkan Regresi Linear, 15 hingga 30 menit ke depan indeks gas berada di kisaran ${Math.round(p15.gas)}–${Math.round(p30.gas)}%, kelembapan tanah ${Math.round(p15.soil)}–${Math.round(p30.soil)}%, dan AI Risk Score ${Math.round(p30.risk)}/100.`;
+      }
+
+      // Auto-alert cooldown (25s minimum, resets on status escalation)
+      const nowMs = Date.now();
+      if (level !== 'safe' && (statusEscalated || forceAlertCheck || (nowMs - lastAutoAlertMs > AUTO_ALERT_COOLDOWN))) {
+        if (nowMs - lastAutoAlertMs > 1500 || statusEscalated) {
+          lastAutoAlertMs = nowMs;
+          const autoMsg = level === 'danger'
+            ? `Peringatan bahaya kritis! Indeks gas ${Math.round(latest.gas)} persen dengan skor risiko A I ${Math.round(latest.risk)}. Segera buka ventilasi.`
+            : `Peringatan waspada! Kelembapan tanah ${Math.round(latest.soil)} persen dan skor risiko ${Math.round(latest.risk)}.`;
+          speakIndonesian(autoMsg, { isUserGesture: false, chimeType: level });
+        }
+      }
+
+      // 3. Horizon Cards (+5, +15, +30)
+      const setHorizon = (prefix, p) => {
+        document.getElementById(`h${prefix}Risk`).textContent = `${Math.round(p.risk)}/100`;
+        document.getElementById(`h${prefix}Gas`).textContent = `${Math.round(p.gas)}%`;
+        document.getElementById(`h${prefix}Soil`).textContent = `${Math.round(p.soil)}%`;
+        document.getElementById(`h${prefix}Temp`).textContent = `${p.temp.toFixed(1)}°C`;
+        const tag = document.getElementById(`tag${prefix}`);
+        if (p.gas > 40 || p.risk > 65) {
+          tag.textContent = 'BAHAYA';
+          tag.className = 'badge badge-rose';
+        } else if (p.soil < 30 || p.risk > 40) {
+          tag.textContent = 'WASPADA';
+          tag.className = 'badge badge-amber';
+        } else {
+          tag.textContent = 'AMAN';
+          tag.className = 'badge badge-emerald';
+        }
+      };
+      setHorizon('5', p5);
+      setHorizon('15', p15);
+      setHorizon('30', p30);
+
+      // 4. Feed Table (last 8 readings, newest first)
+      const tbody = document.getElementById('feedTableBody');
+      const rows = timeSeries.slice(-8).reverse().map(pt => `
+        <tr>
+          <td>${pt.label}</td>
+          <td>${Math.round(pt.soil)}%</td>
+          <td><span class="badge ${pt.actuator === 1 ? 'badge-rose' : 'badge-emerald'}">${pt.actuator === 1 ? 'ON' : 'OFF'}</span></td>
+          <td>${pt.temp.toFixed(1)}°C</td>
+          <td>${Math.round(pt.hum)}%</td>
+          <td style="color:${pt.gas > 40 ? '#fb7185' : '#e2e8f0'};font-weight:${pt.gas > 40 ? '700' : '400'};">${Math.round(pt.gas)}%</td>
+          <td style="color:${pt.risk > 65 ? '#fb7185' : pt.risk > 40 ? '#fbbf24' : '#34d399'};font-weight:700;">${Math.round(pt.risk)}</td>
+        </tr>
+      `).join('');
+      tbody.innerHTML = rows;
+
+      // 5. Forecast Canvas Chart
+      drawForecastChart();
+    }
+
+    // ================= 7. PURE HTML5 CANVAS CHART =================
+    function selectMetricTab(metric) {
+      selectedMetric = metric;
+      ['risk', 'gas', 'soil', 'temp'].forEach(m => {
+        document.getElementById(`tab-${m}`).className = m === metric ? 'tab-btn active' : 'tab-btn';
+      });
+      drawForecastChart();
+    }
+
+    function drawForecastChart() {
+      const canvas = document.getElementById('forecastCanvas');
+      if (!canvas || !latestForecast) return;
+      const wrap = canvas.parentElement;
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.round(rect.width * dpr));
+      canvas.height = Math.max(200, Math.round(rect.height * dpr));
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cfgMap = {
+        risk: { title: 'AI Risk Score (0–100)', color: '#a855f7', max: 100, thresh: 65, threshType: 'above', unit: '' },
+        gas:  { title: 'Indeks Gas MQ-2 (%)', color: '#f43f5e', max: 100, thresh: 40, threshType: 'above', unit: '%' },
+        soil: { title: 'Kelembapan Tanah (%)', color: '#38bdf8', max: 100, thresh: 30, threshType: 'below', unit: '%' },
+        temp: { title: 'Suhu Udara (°C)', color: '#fbbf24', max: 50,  thresh: 34, threshType: 'above', unit: '°C' }
+      };
+      const cfg = cfgMap[selectedMetric];
+      document.getElementById('chartTitleText').textContent = cfg.title;
+
+      const hist = timeSeries.slice(-10);
+      const pts = [
+        ...hist.map(h => ({ label: h.label, val: h[selectedMetric], future: false })),
+        { label: '+5m', val: latestForecast.p5[selectedMetric], future: true },
+        { label: '+15m', val: latestForecast.p15[selectedMetric], future: true },
+        { label: '+30m', val: latestForecast.p30[selectedMetric], future: true }
+      ];
+
+      const padL = 40, padR = 22, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const xAt = (i) => padL + (pts.length <= 1 ? 0 : (i / (pts.length - 1)) * plotW);
+      const yAt = (v) => padT + plotH - (Math.min(cfg.max, Math.max(0, v)) / cfg.max) * plotH;
+
+      // Grid lines & Y axis labels
+      ctx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'right';
+      for (let s = 0; s <= 4; s++) {
+        const val = (cfg.max / 4) * s;
+        const y = yAt(val);
+        ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(Math.round(val), padL - 8, y + 4);
+      }
+
+      // Horizontal threshold line
+      const yThresh = yAt(cfg.thresh);
+      ctx.save();
+      ctx.fillStyle = cfg.threshType === 'above' ? 'rgba(244, 63, 94, 0.08)' : 'rgba(245, 158, 11, 0.09)';
+      if (cfg.threshType === 'above') {
+        ctx.fillRect(padL, padT, plotW, yThresh - padT);
+      } else {
+        ctx.fillRect(padL, yThresh, plotW, padT + plotH - yThresh);
+      }
+      ctx.strokeStyle = cfg.threshType === 'above' ? 'rgba(244, 63, 94, 0.65)' : 'rgba(245, 158, 11, 0.65)';
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL, yThresh);
+      ctx.lineTo(padL + plotW, yThresh);
+      ctx.stroke();
+      ctx.restore();
+
+      // Shaded future projection zone
+      const lastHistIdx = hist.length - 1;
+      if (lastHistIdx >= 0) {
+        const xSplit = xAt(lastHistIdx);
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.08)';
+        ctx.fillRect(xSplit, padT, padL + plotW - xSplit, plotH);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(xSplit, padT);
+        ctx.lineTo(xSplit, padT + plotH);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Historical solid line
+      ctx.strokeStyle = cfg.color;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let i = 0; i <= lastHistIdx; i++) {
+        const x = xAt(i), y = yAt(pts[i].val);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Projection dashed line
+      if (lastHistIdx >= 0) {
+        ctx.save();
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(xAt(lastHistIdx), yAt(pts[lastHistIdx].val));
+        for (let i = lastHistIdx + 1; i < pts.length; i++) {
+          ctx.lineTo(xAt(i), yAt(pts[i].val));
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Points & X axis labels
+      ctx.textAlign = 'center';
+      pts.forEach((pt, i) => {
+        const x = xAt(i), y = yAt(pt.val);
+        ctx.beginPath();
+        ctx.arc(x, y, pt.future ? 4.5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = pt.future ? '#22d3ee' : cfg.color;
+        ctx.fill();
+        ctx.strokeStyle = '#020617';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        if (pt.future || i === lastHistIdx) {
+          ctx.fillStyle = pt.future ? '#67e8f9' : '#f8fafc';
+          ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, sans-serif';
+          const textVal = selectedMetric === 'temp' ? pt.val.toFixed(1) : Math.round(pt.val);
+          ctx.fillText(`${textVal}${cfg.unit}`, x, y - 9);
+        }
+
+        if (pt.future || i === 0 || i === lastHistIdx || i % 2 === 0) {
+          ctx.fillStyle = pt.future ? '#22d3ee' : '#94a3b8';
+          ctx.font = pt.future ? 'bold 10px -apple-system, BlinkMacSystemFont, sans-serif' : '10px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText(pt.label, x, H - 10);
+        }
+      });
+    }
+
+    window.addEventListener('resize', drawForecastChart);
+
+    // ================= 8. CLEAN INDEX.HTML DOWNLOAD =================
+    function downloadCleanIndexHTML() {
+      const blob = new Blob([CLEAN_HTML_SNAPSHOT], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File index.html bersih berhasil diunduh! Siap di-upload ke GitHub Pages.', '💾', 5000);
+    }
+
+    // ================= 9. INITIALIZATION & POLLING =================
     function startPolling() {
-      if (pollIntervalId) clearInterval(pollIntervalId);
-      pollIntervalId = setInterval(() => {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
         countdown--;
         if (countdown <= 0) {
           countdown = 15;
           if (currentMode === 'live') {
-            fetchThingSpeakFeeds();
-          } else {
-            appendDemoPoint();
+            fetchThingSpeak();
           }
         }
         document.getElementById('countdownBadge').textContent = `${countdown}s`;
       }, 1000);
     }
 
-    function downloadIndexHTML() {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'index.html';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('File index.html berhasil diunduh! Siap di-upload ke GitHub Pages atau Netlify.', '💾');
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
+      scheduleVoicePolling();
       setMode('live');
       startPolling();
     });
-  </script>
-
-</body></html>
+  </script></body></html>
